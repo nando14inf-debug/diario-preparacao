@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#091938" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Diário de Preparação: Honrando a Caminhada e Buscando o Extraordinário</title>
   <style>
     :root {
@@ -841,6 +844,226 @@
       .constancy-body, .two-col-forms, .disc-form-grid, .disc-form-row2 { grid-template-columns: 1fr; }
     }
 
+  
+    /* ==========================================
+       ESTANTE VISUAL & LEITOR EMBUTIDO (EPUB + PDF)
+       ========================================== */
+    .now-reading-hero {
+      background: linear-gradient(135deg, #0f294d 0%, #164e63 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(15, 41, 77, 0.22);
+    }
+    .nr-cover {
+      width: 92px; height: 132px; border-radius: 9px; overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.38); flex-shrink: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px 8px; background: linear-gradient(155deg, #1d4ed8, #0f172a);
+      border-left: 4px solid rgba(255,255,255,0.28);
+    }
+    .nr-cover img { width: 100%; height: 100%; object-fit: cover; display: block; margin: -10px -8px; width: calc(100% + 16px); height: calc(100% + 20px); }
+    .nr-meta { min-width: 0; }
+    .nr-kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #fde68a; margin-bottom: 4px; }
+    .nr-title { font-size: 1.24rem; font-weight: 900; line-height: 1.25; margin-bottom: 3px; }
+    .nr-author { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 10px; }
+    .nr-prog-row { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: #e2e8f0; margin-bottom: 5px; }
+    .nr-track { height: 9px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+    .nr-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 999px; transition: width 0.35s; }
+    .nr-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-read-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none;
+      padding: 12px 20px; border-radius: 11px; font-size: 0.94rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 6px 16px rgba(234,88,12,0.35);
+      transition: transform 0.16s;
+    }
+    .btn-read-cta:hover { transform: translateY(-2px); }
+
+    .shelf-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .phase-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .phase-pill {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .phase-pill:hover { border-color: var(--accent); color: var(--text); }
+    .phase-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .phase-heading {
+      font-size: 0.92rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em;
+      color: var(--navy); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px;
+    }
+    body.dark .phase-heading { color: #93c5fd; }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .shelf-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 13px;
+      align-items: stretch;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .shelf-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+    .shelf-card.done { border-left: 4px solid var(--green); }
+    .shelf-card.has-file { background: var(--surface); }
+
+    .book-cover-thumb {
+      width: 76px; min-height: 112px; border-radius: 8px; overflow: hidden;
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 8px 7px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      border-left: 4px solid rgba(255,255,255,0.26); cursor: pointer;
+    }
+    .book-cover-thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .cover-num {
+      font-size: 0.7rem; font-weight: 900; background: rgba(0,0,0,0.38); padding: 2px 6px;
+      border-radius: 6px; align-self: flex-start; position: relative; z-index: 2;
+    }
+    .cover-mini-title {
+      font-size: 0.68rem; font-weight: 800; line-height: 1.2; position: relative; z-index: 2;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+    .shelf-info { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; gap: 6px; }
+    .shelf-title { font-size: 0.95rem; font-weight: 800; color: var(--text); line-height: 1.28; }
+    .shelf-author { font-size: 0.78rem; color: var(--text-soft); font-weight: 600; }
+    .shelf-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .fmt-badge {
+      font-size: 0.69rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--green-bg); color: var(--green-txt);
+    }
+    .fmt-badge.missing { background: var(--surface); border: 1px dashed var(--border); color: var(--text-soft); }
+    .shelf-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+    .btn-shelf-read {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-shelf-attach {
+      background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.79rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-shelf-attach:hover { background: var(--accent); color: #fff; }
+    .btn-shelf-icon {
+      background: transparent; border: 1px solid var(--border); color: var(--text-soft);
+      padding: 6px 8px; border-radius: 8px; font-size: 0.76rem; cursor: pointer;
+    }
+    .btn-shelf-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+    .manual-collapse {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .manual-collapse summary {
+      font-weight: 800; font-size: 0.94rem; cursor: pointer; color: var(--text);
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    .manual-collapse summary::-webkit-details-marker { display: none; }
+
+    /* Full-Screen Immersive Reader Overlay */
+    .reader-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      display: none; flex-direction: column;
+      background: #f8fafc; color: #0f172a;
+    }
+    .reader-overlay.open { display: flex; }
+    .reader-overlay.theme-sepia { background: #f4ecd8; color: #433422; }
+    .reader-overlay.theme-dark { background: #111827; color: #e5e7eb; }
+
+    .reader-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: rgba(15, 41, 77, 0.96); color: #fff;
+      flex-wrap: wrap; z-index: 10; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .reader-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .reader-book-name {
+      font-size: 0.94rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px;
+    }
+    .reader-live-pill {
+      background: rgba(34,197,94,0.22); border: 1px solid rgba(74,222,128,0.45); color: #bbf7d0;
+      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .reader-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .r-btn {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #fff;
+      padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .r-btn:hover { background: rgba(255,255,255,0.28); }
+    .r-btn.active { background: #f59e0b; border-color: #f59e0b; color: #0f172a; }
+
+    .reader-stage {
+      flex: 1; position: relative; overflow: auto; -webkit-overflow-scrolling: touch;
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    #pdfCanvasWrap {
+      display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      width: 100%; height: 100%; overflow: auto;
+    }
+    #pdfCanvas {
+      max-width: 100%; height: auto; box-shadow: 0 8px 28px rgba(0,0,0,0.18); border-radius: 6px; background: #fff;
+    }
+    .reader-overlay.theme-sepia #pdfCanvas { filter: sepia(0.28) brightness(0.97); }
+    .reader-overlay.theme-dark #pdfCanvas { filter: invert(0.88) hue-rotate(180deg); }
+
+    #epubViewer {
+      display: none; width: 100%; max-width: 860px; height: 100%;
+      border-radius: 8px; overflow: hidden;
+    }
+    .reader-loading {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; background: rgba(15, 23, 42, 0.72); color: #fff; z-index: 20; font-weight: 700; text-align: center; padding: 20px;
+    }
+
+    .reader-bottombar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--border);
+      color: var(--text); z-index: 10;
+    }
+    .reader-overlay.theme-dark .reader-bottombar { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    .reader-overlay.theme-sepia .reader-bottombar { background: #ebe1c8; border-color: #d6c7a1; color: #433422; }
+    .r-nav-btn {
+      background: var(--navy); color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer; min-width: 104px;
+    }
+    .r-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .reader-page-jump {
+      display: flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 700;
+    }
+    .reader-page-jump input {
+      width: 64px; text-align: center; padding: 6px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-weight: 800;
+    }
+    .reader-prog-bar { height: 4px; width: 100%; background: rgba(148,163,184,0.28); }
+    .reader-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #f59e0b); transition: width 0.25s; }
+
+    @media (max-width: 720px) {
+      .now-reading-hero { grid-template-columns: 74px 1fr; padding: 16px; }
+      .nr-cover { width: 74px; height: 108px; }
+      .nr-actions { grid-column: 1 / -1; flex-direction: row; }
+      .btn-read-cta { flex: 1; text-align: center; }
+      .shelf-grid { grid-template-columns: 1fr; }
+      .reader-book-name { max-width: 170px; font-size: 0.85rem; }
+      .r-nav-btn { min-width: 84px; padding: 10px 12px; font-size: 0.82rem; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { white-space: nowrap; flex-shrink: 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -1330,8 +1553,10 @@
       </section>
     </div>
 
-    <!-- VIEW: LEITURA DIÁRIA -->
+    <!-- VIEW: LEITURA DIÁRIA (ESTANTE VISUAL + LEITOR EPUB/PDF) -->
     <div id="viewLeitura" style="display:none;">
+      <input type="file" id="bookFileInput" accept=".epub,.pdf,application/epub+zip,application/pdf" style="display:none;" />
+
       <div class="rev-summary-grid">
         <div class="rev-kpi done">
           <span class="rev-kpi-lbl">📖 Total de Páginas</span>
@@ -1349,75 +1574,109 @@
           <span class="rev-kpi-sub" id="readKpiWeekGoal">Meta: 70 págs/sem</span>
         </div>
         <div class="rev-kpi" style="border-left:4px solid #7c3aed;">
-          <span class="rev-kpi-lbl">📚 Livros</span>
-          <span class="rev-kpi-val" style="color:#7c3aed;" id="readKpiBooks">0</span>
-          <span class="rev-kpi-sub" id="readKpiBooksSub">0 concluídos</span>
+          <span class="rev-kpi-lbl">📚 Estante</span>
+          <span class="rev-kpi-val" style="color:#7c3aed;" id="readKpiBooks">20</span>
+          <span class="rev-kpi-sub" id="readKpiBooksSub">0 concluídos • 0 anexados</span>
         </div>
       </div>
 
-      <div class="two-col-forms">
-        <section class="card" style="margin-bottom:0;">
-          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:13px;">➕ Registrar Leitura do Dia</h3>
-          <form id="readLogForm" style="display:flex; flex-direction:column; gap:10px;">
-            <div style="display:grid; grid-template-columns:150px 1fr; gap:10px;">
-              <div class="field-group">
-                <label for="readDate">Data</label>
-                <input type="date" id="readDate" class="form-input" required />
-              </div>
-              <div class="field-group">
-                <label for="readBookSelect">Livro</label>
-                <select id="readBookSelect" class="form-input" required></select>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns:130px 1fr auto; gap:10px; align-items:end;">
-              <div class="field-group">
-                <label for="readPages">Páginas Lidas</label>
-                <input type="number" id="readPages" class="form-input" min="1" placeholder="15" required />
-              </div>
-              <div class="field-group">
-                <label for="readObs">Capítulo / Reflexão (opcional)</label>
-                <input type="text" id="readObs" class="form-input" placeholder="Ex.: Cap. 3 – Detectores" />
-              </div>
-              <button type="submit" class="btn-primary">Salvar</button>
-            </div>
-          </form>
-        </section>
+      <!-- Destaque: Continuar Leitura -->
+      <div id="nowReadingHeroWrap"></div>
 
-        <section class="card" style="margin-bottom:0;">
-          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:13px;">📚 Cadastrar Novo Livro</h3>
-          <form id="bookForm" style="display:flex; flex-direction:column; gap:10px;">
-            <div class="field-group">
-              <label for="bookTitle">Título do Livro</label>
-              <input type="text" id="bookTitle" class="form-input" placeholder="Ex.: Hábitos Atômicos / Skoog Analítica" required />
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 125px auto; gap:10px; align-items:end;">
-              <div class="field-group">
-                <label for="bookCat">Categoria</label>
-                <select id="bookCat" class="form-input">
-                  <option value="Área">🔬 Da Área / Técnico</option>
-                  <option value="Geral">📘 Leitura Geral / Pessoal</option>
-                </select>
+      <!-- Ações Manuais Retráteis (para livros físicos ou novos títulos) -->
+      <details class="manual-collapse">
+        <summary>
+          <span>➕ Cadastrar Novo Livro ou Lançar Páginas Manualmente (Livro Físico)</span>
+          <span style="font-size:0.8rem; color:var(--text-soft);">Clique para abrir ▾</span>
+        </summary>
+        <div class="two-col-forms" style="margin-top:14px; margin-bottom:0;">
+          <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px;">
+            <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:10px;">✍️ Registro Manual do Dia</h4>
+            <form id="readLogForm" style="display:flex; flex-direction:column; gap:9px;">
+              <div style="display:grid; grid-template-columns:145px 1fr; gap:9px;">
+                <div class="field-group">
+                  <label for="readDate">Data</label>
+                  <input type="date" id="readDate" class="form-input" required />
+                </div>
+                <div class="field-group">
+                  <label for="readBookSelect">Livro</label>
+                  <select id="readBookSelect" class="form-input" required></select>
+                </div>
               </div>
-              <div class="field-group">
-                <label for="bookTotalPages">Total Págs</label>
-                <input type="number" id="bookTotalPages" class="form-input" min="1" placeholder="320" />
+              <div style="display:grid; grid-template-columns:120px 1fr auto; gap:9px; align-items:end;">
+                <div class="field-group">
+                  <label for="readPages">Páginas Lidas</label>
+                  <input type="number" id="readPages" class="form-input" min="1" placeholder="15" required />
+                </div>
+                <div class="field-group">
+                  <label for="readObs">Capítulo / Reflexão</label>
+                  <input type="text" id="readObs" class="form-input" placeholder="Ex.: Cap. 3 – Hábitos" />
+                </div>
+                <button type="submit" class="btn-primary">Salvar</button>
               </div>
-              <button type="submit" class="btn-emerald">Adicionar</button>
-            </div>
-          </form>
-        </section>
-      </div>
+            </form>
+          </div>
 
+          <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px;">
+            <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:10px;">📚 Adicionar Outro Livro na Estante</h4>
+            <form id="bookForm" style="display:flex; flex-direction:column; gap:9px;">
+              <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:9px;">
+                <div class="field-group">
+                  <label for="bookTitle">Título do Livro</label>
+                  <input type="text" id="bookTitle" class="form-input" placeholder="Ex.: Skoog – Análise Instrumental" required />
+                </div>
+                <div class="field-group">
+                  <label for="bookAuthor">Autor (opcional)</label>
+                  <input type="text" id="bookAuthor" class="form-input" placeholder="Ex.: Douglas Skoog" />
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 110px auto; gap:9px; align-items:end;">
+                <div class="field-group">
+                  <label for="bookCat">Categoria</label>
+                  <select id="bookCat" class="form-input">
+                    <option value="Área">🔬 Da Área / Técnico</option>
+                    <option value="Geral">📘 Leitura Geral</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="bookTotalPages">Total Págs</label>
+                  <input type="number" id="bookTotalPages" class="form-input" min="1" placeholder="320" />
+                </div>
+                <button type="submit" class="btn-emerald">Adicionar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </details>
+
+      <!-- Estante Visual (20 Livros Organizados em 4 Fases + Anexos EPUB/PDF) -->
       <section class="card">
-        <div class="chart-header">
-          <h3>📚 Acompanhamento dos Livros</h3>
-          <select id="bookFilterCat" class="select-filter">
-            <option value="all">Todas as Categorias</option>
-            <option value="Área">🔬 Da Área / Técnico</option>
-            <option value="Geral">📘 Leitura Geral</option>
-          </select>
+        <div class="shelf-toolbar">
+          <div>
+            <h3 style="font-size:1.1rem; font-weight:900;">📚 Estante Inteligente (EPUB & PDF)</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-top:2px;">Anexe o arquivo <strong>.epub</strong> (recomendado no Android) ou <strong>.pdf</strong> em cada livro. Ao avançar as páginas no leitor, o progresso é salvo e computado automaticamente.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="bookFilterCat" class="select-filter">
+              <option value="all">Todas as Categorias</option>
+              <option value="Área">🔬 Da Área / Técnico</option>
+              <option value="Geral">📘 Leitura Geral</option>
+            </select>
+            <button type="button" class="btn-sm" onclick="restoreDefault20Books()" title="Garantir que todos os 20 livros da trilha estejam na estante">✨ Restaurar Trilha (20)</button>
+          </div>
         </div>
-        <div class="book-grid" id="booksGrid"></div>
+
+        <div class="phase-pills" id="phaseFilterPills" style="margin-bottom:14px;">
+          <button type="button" class="phase-pill active" onclick="setPhaseFilter('all')">Todas as Fases</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('Fase 1')">Fase 1 (1–5)</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('Fase 2')">Fase 2 (6–10)</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('Fase 3')">Fase 3 (11–15)</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('Fase 4')">Fase 4 (16–20)</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('attached')">📎 Com Arquivo</button>
+          <button type="button" class="phase-pill" onclick="setPhaseFilter('done')">✓ Concluídos</button>
+        </div>
+
+        <div id="booksGrid"></div>
       </section>
 
       <section class="card">
@@ -1758,6 +2017,48 @@
     </div>
   </div>
 
+  <!-- Full-Screen Embedded Reader (EPUB & PDF) -->
+  <div class="reader-overlay" id="readerOverlay">
+    <div class="reader-topbar">
+      <div class="reader-top-left">
+        <button type="button" class="r-btn" onclick="closeBookReader()">← Estante</button>
+        <span class="reader-book-name" id="readerBookTitle">Carregando...</span>
+        <span class="reader-live-pill" id="readerTodayPill">+0 págs hoje</span>
+      </div>
+      <div class="reader-controls">
+        <button type="button" class="r-btn" id="rThemeLight" onclick="setReaderTheme('light')" title="Tema Claro">☀️</button>
+        <button type="button" class="r-btn" id="rThemeSepia" onclick="setReaderTheme('sepia')" title="Tema Sépia">📜</button>
+        <button type="button" class="r-btn" id="rThemeDark" onclick="setReaderTheme('dark')" title="Tema Noturno">🌙</button>
+        <button type="button" class="r-btn" onclick="adjustReaderScale(-1)" title="Diminuir fonte / zoom">A−</button>
+        <button type="button" class="r-btn" onclick="adjustReaderScale(1)" title="Aumentar fonte / zoom">A+</button>
+        <button type="button" class="r-btn" onclick="addReaderQuickNote()" title="Anotar reflexão ou citação">✍️ Anotar</button>
+      </div>
+    </div>
+    <div class="reader-prog-bar"><div class="reader-prog-fill" id="readerProgFill"></div></div>
+
+    <div class="reader-stage" id="readerStage">
+      <div class="reader-loading" id="readerLoading">
+        <div style="font-size:1.8rem;">📖</div>
+        <div id="readerLoadingText">Abrindo livro...</div>
+      </div>
+      <div id="pdfCanvasWrap">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+      <div id="epubViewer"></div>
+    </div>
+
+    <div class="reader-bottombar">
+      <button type="button" class="r-nav-btn" id="rBtnPrev" onclick="readerPrevPage()">◀ Anterior</button>
+      <div class="reader-page-jump">
+        <span>Pág.</span>
+        <input type="number" id="readerPageInput" min="1" onchange="readerJumpToPage(this.value)" />
+        <span id="readerTotalPagesLbl">/ 0</span>
+        <span id="readerPctLbl" style="color:var(--green); margin-left:4px;">(0%)</span>
+      </div>
+      <button type="button" class="r-nav-btn" id="rBtnNext" onclick="readerNextPage()">Próxima ▶</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Salvo!</div>
 
   <script>
@@ -1771,6 +2072,7 @@
     const PASTAS = [{"id": "f-inst", "cat": "Específicas (Química)", "area": "Química Analítica Instrumental", "subareas": ["Cromatografia (CG / CLAE / CCD)", "Espectrometria de Massas", "Espectroscopia Molecular (UV-Vis / IV / Raman)", "Espectroscopia Atômica (EAA / ICP)", "Preparo de Amostras"]}, {"id": "f-clas", "cat": "Específicas (Química)", "area": "Química Analítica Clássica & Validação", "subareas": ["Equilíbrio Ácido-Base e Tampões", "Volumetria Clássica", "Validação (DOQ-CGCRE-008 / RDC 166)", "ISO/IEC 17025 & Estatística"]}, {"id": "f-org", "cat": "Específicas (Química)", "area": "Química Orgânica & Físico-Química", "subareas": ["Estrutura, Acidez e Estereoquímica", "Mecanismos (SN / E / SEA)", "Eletroquímica e Cinética", "Química Geral e Inorgânica"]}, {"id": "f-for", "cat": "Específicas (Química)", "area": "Química Forense & Toxicologia", "subareas": ["Drogas e Testes Colorimétricos (UNODC)", "Sangue, Fluidos e Luminol", "Toxicologia Forense", "Explosivos, Incêndios e GSR"]}, {"id": "f-port", "cat": "Básicas", "area": "Língua Portuguesa", "subareas": ["Interpretação e Tipologia", "Gramática, Pontuação e Crase", "Reescrita e Provas Comentadas"]}, {"id": "f-proc", "cat": "Básicas", "area": "Processo Penal, Criminalística & Med. Legal", "subareas": ["CPP – Cadeia de Custódia e Perícias", "Criminalística e Locais de Crime", "Medicina Legal (Trauma / Tanato / Asfixia)"]}, {"id": "f-dir", "cat": "Básicas", "area": "Direito Penal, Const., Adm. e Leis", "subareas": ["Direito Penal & Lei de Drogas", "Constitucional e Administrativo", "Legislação Local do DF (PCDF)"]}, {"id": "f-exat", "cat": "Básicas", "area": "RLM, Estatística & Informática", "subareas": ["Raciocínio Lógico e Probabilidade", "Estatística Geral", "Informática e Segurança"]}, {"id": "f-ger", "cat": "Provas & Anotações Gerais", "area": "Simulados, Mapas Mentais e Cadernos", "subareas": ["Provas Anteriores (PDFs)", "Mapas Mentais e Resumos", "Caderno de Erros Geral"]}];
     const QUOTES = [{"text": "Tudo posso naquele que me fortalece.", "author": "Filipenses 4:13"}, {"text": "Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar.", "author": "Josué 1:9"}, {"text": "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento.", "author": "Isaías 41:10"}, {"text": "Sempre parece impossível até que seja feito. Você consegue!", "author": "Nelson Mandela"}, {"text": "Os que semeiam com lágrimas, com cantos de alegria colherão.", "author": "Salmos 126:5"}, {"text": "As dificuldades preparam pessoas comuns para destinos extraordinários. Continue firme!", "author": "C. S. Lewis"}, {"text": "Se não puder voar, corra. Se não puder correr, ande. Se não puder andar, rasteje, mas continue em frente de qualquer jeito.", "author": "Martin Luther King Jr."}, {"text": "Não desanime. Muitas vezes é a última chave do molho que abre a porta.", "author": "Provérbio de Perseverança"}, {"text": "O Senhor é a minha força e o meu escudo; nele o meu coração confia, e dele recebo ajuda.", "author": "Salmos 28:7"}, {"text": "A disciplina vence o cansaço e transforma sonhos difíceis em conquistas reais. Um dia de cada vez, é possível!", "author": "Foco na Aprovação"}];
     const CYCLE_DAYS = [1, 7, 15, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360, 390, 410, 440];
+    const DEFAULT_20_BOOKS = [{"id": 1001, "order": 1, "phase": "Fase 1 – Rotina, Método e Ganho Rápido", "title": "Hábitos Atômicos", "author": "James Clear", "category": "Geral", "totalPages": 320, "coverColor": "linear-gradient(155deg,#1d4ed8,#0f172a)"}, {"id": 1002, "order": 2, "phase": "Fase 1 – Rotina, Método e Ganho Rápido", "title": "Fixe o Conhecimento", "author": "Brown, Roediger & McDaniel", "category": "Área", "totalPages": 300, "coverColor": "linear-gradient(155deg,#0f766e,#134e4a)"}, {"id": 1003, "order": 3, "phase": "Fase 1 – Rotina, Método e Ganho Rápido", "title": "O Caso dos Exploradores de Cavernas", "author": "Lon L. Fuller", "category": "Área", "totalPages": 96, "coverColor": "linear-gradient(155deg,#9a3412,#431407)"}, {"id": 1004, "order": 4, "phase": "Fase 1 – Rotina, Método e Ganho Rápido", "title": "Como Mentir com Estatística", "author": "Darrell Huff", "category": "Área", "totalPages": 160, "coverColor": "linear-gradient(155deg,#b45309,#451a03)"}, {"id": 1005, "order": 5, "phase": "Fase 1 – Rotina, Método e Ganho Rápido", "title": "Trabalho Focado (Deep Work)", "author": "Cal Newport", "category": "Geral", "totalPages": 256, "coverColor": "linear-gradient(155deg,#1e3a8a,#172554)"}, {"id": 1006, "order": 6, "phase": "Fase 2 – Ciência Forense, Escrita e Repertório Jurídico", "title": "A Ciência de Sherlock Holmes", "author": "E. J. Wagner", "category": "Área", "totalPages": 272, "coverColor": "linear-gradient(155deg,#7f1d1d,#27272a)"}, {"id": 1007, "order": 7, "phase": "Fase 2 – Ciência Forense, Escrita e Repertório Jurídico", "title": "Para Entender o Texto: Leitura e Redação", "author": "Savioli & Fiorin", "category": "Área", "totalPages": 432, "coverColor": "linear-gradient(155deg,#0369a1,#0c4a6e)"}, {"id": 1008, "order": 8, "phase": "Fase 2 – Ciência Forense, Escrita e Repertório Jurídico", "title": "A Colher que Desaparece", "author": "Sam Kean", "category": "Área", "totalPages": 416, "coverColor": "linear-gradient(155deg,#047857,#064e3b)"}, {"id": 1009, "order": 9, "phase": "Fase 2 – Ciência Forense, Escrita e Repertório Jurídico", "title": "Dos Delitos e das Penas", "author": "Cesare Beccaria", "category": "Área", "totalPages": 144, "coverColor": "linear-gradient(155deg,#581c87,#1e1b4b)"}, {"id": 1010, "order": 10, "phase": "Fase 2 – Ciência Forense, Escrita e Repertório Jurídico", "title": "Factfulness", "author": "Hans Rosling", "category": "Geral", "totalPages": 360, "coverColor": "linear-gradient(155deg,#0284c7,#1e3a8a)"}, {"id": 1011, "order": 11, "phase": "Fase 3 – Pensamento Crítico, Probabilidade e Ética", "title": "O Andar do Bêbado", "author": "Leonard Mlodinow", "category": "Área", "totalPages": 264, "coverColor": "linear-gradient(155deg,#4338ca,#1e1b4b)"}, {"id": 1012, "order": 12, "phase": "Fase 3 – Pensamento Crítico, Probabilidade e Ética", "title": "Rápido e Devagar: Duas Formas de Pensar", "author": "Daniel Kahneman", "category": "Geral", "totalPages": 608, "coverColor": "linear-gradient(155deg,#be123c,#4c0519)"}, {"id": 1013, "order": 13, "phase": "Fase 3 – Pensamento Crítico, Probabilidade e Ética", "title": "Os Botões de Napoleão", "author": "Le Couteur & Burreson", "category": "Área", "totalPages": 344, "coverColor": "linear-gradient(155deg,#0e7490,#164e63)"}, {"id": 1014, "order": 14, "phase": "Fase 3 – Pensamento Crítico, Probabilidade e Ética", "title": "Justiça: O que é fazer a coisa certa", "author": "Michael J. Sandel", "category": "Geral", "totalPages": 352, "coverColor": "linear-gradient(155deg,#334155,#0f172a)"}, {"id": 1015, "order": 15, "phase": "Fase 3 – Pensamento Crítico, Probabilidade e Ética", "title": "O Mundo Assombrado pelos Demônios", "author": "Carl Sagan", "category": "Área", "totalPages": 512, "coverColor": "linear-gradient(155deg,#1d4ed8,#312e81)"}, {"id": 1016, "order": 16, "phase": "Fase 4 – Visão Macro, Dados Avançados e Blindagem Emocional", "title": "Uma Breve História de Quase Tudo", "author": "Bill Bryson", "category": "Geral", "totalPages": 544, "coverColor": "linear-gradient(155deg,#15803d,#14532d)"}, {"id": 1017, "order": 17, "phase": "Fase 4 – Visão Macro, Dados Avançados e Blindagem Emocional", "title": "O Sinal e o Ruído", "author": "Nate Silver", "category": "Área", "totalPages": 544, "coverColor": "linear-gradient(155deg,#c2410c,#7c2d12)"}, {"id": 1018, "order": 18, "phase": "Fase 4 – Visão Macro, Dados Avançados e Blindagem Emocional", "title": "Sapiens: Uma Breve História da Humanidade", "author": "Yuval Noah Harari", "category": "Geral", "totalPages": 464, "coverColor": "linear-gradient(155deg,#a16207,#422006)"}, {"id": 1019, "order": 19, "phase": "Fase 4 – Visão Macro, Dados Avançados e Blindagem Emocional", "title": "Vigiar e Punir", "author": "Michel Foucault", "category": "Área", "totalPages": 300, "coverColor": "linear-gradient(155deg,#3f3f46,#18181b)"}, {"id": 1020, "order": 20, "phase": "Fase 4 – Visão Macro, Dados Avançados e Blindagem Emocional", "title": "Meditações", "author": "Marco Aurélio", "category": "Geral", "totalPages": 160, "coverColor": "linear-gradient(155deg,#78350f,#292524)"}];
 
     const STORAGE_KEY = "perito_quimica_central_v2";
     const CLOUD_CFG_KEY = "perito_quimica_cloud_cfg_v1";
@@ -1848,7 +2150,9 @@
       if (!state.prodFolderLinks) state.prodFolderLinks = {};
       if (!state.prodMaterials) state.prodMaterials = [];
       if (!state.studyLinks) state.studyLinks = {};
-      if (!state.books) state.books = [];
+      if (!state.books || !state.books.length) {
+        state.books = DEFAULT_20_BOOKS.map(b => ({ ...b, currentPage: 0, maxPageReached: 0, epubCfi: "", fileName: "", fileType: "", driveUrl: "" }));
+      }
       if (!state.readingLogs) state.readingLogs = [];
       if (!state.discursivas) state.discursivas = [];
       if (!state.goals) state.goals = { weeklyQuestions: 150, weeklyPages: 70 };
@@ -3241,12 +3545,251 @@
     }
 
     // ==========================================
-    // LEITURA DIÁRIA MODULE
+    // LEITURA DIÁRIA + ESTANTE VISUAL + INDEXEDDB + LEITOR EPUB & PDF
     // ==========================================
+    const BOOK_DB_NAME = "DiarioPreparacaoLivrosDB";
+    const BOOK_STORE = "bookFiles";
+    let localBookFilesMeta = {}; // bookId -> { fileName, fileType, coverDataUrl, size }
+    let currentPhaseFilter = "all";
+    let pendingAttachBookId = null;
+
+    // IndexedDB helpers
+    function openBookDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(BOOK_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(BOOK_STORE)) {
+            db.createObjectStore(BOOK_STORE, { keyPath: "bookId" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBookFileIDB(bookId, fileName, fileType, blob, coverDataUrl) {
+      const db = await openBookDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(BOOK_STORE, "readwrite");
+        tx.objectStore(BOOK_STORE).put({
+          bookId: Number(bookId),
+          fileName,
+          fileType,
+          blob,
+          coverDataUrl: coverDataUrl || "",
+          size: blob.size || 0,
+          savedAt: Date.now()
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBookFileIDB(bookId) {
+      const db = await openBookDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(BOOK_STORE, "readonly");
+        const req = tx.objectStore(BOOK_STORE).get(Number(bookId));
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteBookFileIDB(bookId) {
+      const db = await openBookDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(BOOK_STORE, "readwrite");
+        tx.objectStore(BOOK_STORE).delete(Number(bookId));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function refreshLocalFilesCache() {
+      try {
+        const db = await openBookDB();
+        return await new Promise((resolve) => {
+          const map = {};
+          const tx = db.transaction(BOOK_STORE, "readonly");
+          const req = tx.objectStore(BOOK_STORE).openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              const v = cursor.value;
+              map[v.bookId] = { fileName: v.fileName, fileType: v.fileType, coverDataUrl: v.coverDataUrl || "", size: v.size || 0 };
+              cursor.continue();
+            } else {
+              localBookFilesMeta = map;
+              resolve(map);
+            }
+          };
+          req.onerror = () => resolve(map);
+        });
+      } catch (err) {
+        return {};
+      }
+    }
+
+    // Dynamic script loader for PDF.js & EPUB.js (loaded on demand)
+    function loadScriptOnce(src, checkFn) {
+      return new Promise((resolve, reject) => {
+        if (checkFn && checkFn()) return resolve();
+        const existing = document.querySelector(`script[src="${src}"]`);
+        if (existing) {
+          existing.addEventListener("load", () => resolve());
+          existing.addEventListener("error", () => reject(new Error("Falha ao carregar biblioteca.")));
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("Sem conexão para carregar o motor de leitura."));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePdfJs() {
+      await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", () => !!window.pdfjsLib);
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+    }
+
+    async function ensureEpubJs() {
+      await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js", () => !!window.JSZip);
+      await loadScriptOnce("https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js", () => !!window.ePub);
+    }
+
+    function restoreDefault20Books() {
+      const existingTitles = new Set(state.books.map(b => (b.title || "").toLowerCase().trim()));
+      let added = 0;
+      DEFAULT_20_BOOKS.forEach(def => {
+        if (!existingTitles.has(def.title.toLowerCase().trim())) {
+          state.books.push({ ...def, currentPage: 0, maxPageReached: 0, epubCfi: "", fileName: "", fileType: "", driveUrl: "" });
+          added++;
+        }
+      });
+      state.books.sort((a,b) => (a.order || 999) - (b.order || 999));
+      if (added > 0) {
+        saveState(`✨ ${added} livro(s) da Trilha dos 20 restaurado(s)!`);
+        renderLeitura();
+      } else {
+        showToast("Todos os 20 livros da trilha já estão na sua estante!");
+      }
+    }
+
+    function setPhaseFilter(val) {
+      currentPhaseFilter = val;
+      document.querySelectorAll("#phaseFilterPills .phase-pill").forEach(btn => {
+        const oc = btn.getAttribute("onclick") || "";
+        btn.classList.toggle("active", oc.includes(`'${val}'`));
+      });
+      renderLeitura();
+    }
+
+    function triggerAttachBookFile(bookId) {
+      pendingAttachBookId = Number(bookId);
+      const inp = document.getElementById("bookFileInput");
+      inp.value = "";
+      inp.click();
+    }
+
+    async function handleBookFileSelected(file) {
+      if (!file || !pendingAttachBookId) return;
+      const book = state.books.find(b => b.id === pendingAttachBookId);
+      if (!book) return;
+      const name = file.name || "livro";
+      const lower = name.toLowerCase();
+      const fileType = lower.endsWith(".epub") ? "epub" : (lower.endsWith(".pdf") ? "pdf" : "");
+      if (!fileType) {
+        alert("Selecione um arquivo no formato .epub ou .pdf.");
+        return;
+      }
+
+      showToast(`📎 Salvando ${name} no aparelho...`);
+      let coverDataUrl = "";
+      let detectedPages = book.totalPages || 0;
+
+      try {
+        const ab = await file.arrayBuffer();
+        if (fileType === "pdf") {
+          try {
+            await ensurePdfJs();
+            const pdf = await window.pdfjsLib.getDocument({ data: ab.slice(0) }).promise;
+            detectedPages = pdf.numPages || detectedPages;
+            // Render page 1 thumbnail as cover
+            const page1 = await pdf.getPage(1);
+            const vp = page1.getViewport({ scale: 0.4 });
+            const c = document.createElement("canvas");
+            c.width = vp.width; c.height = vp.height;
+            await page1.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+            coverDataUrl = c.toDataURL("image/jpeg", 0.72);
+          } catch (e) {}
+        } else if (fileType === "epub") {
+          try {
+            await ensureEpubJs();
+            const ebk = window.ePub(ab.slice(0));
+            await ebk.ready;
+            const cUrl = await ebk.coverUrl();
+            if (cUrl) {
+              const resp = await fetch(cUrl);
+              const cBlob = await resp.blob();
+              coverDataUrl = await new Promise((res) => {
+                const fr = new FileReader();
+                fr.onload = () => res(fr.result || "");
+                fr.onerror = () => res("");
+                fr.readAsDataURL(cBlob);
+              });
+            }
+            ebk.destroy();
+          } catch (e) {}
+        }
+
+        await saveBookFileIDB(book.id, name, fileType, file, coverDataUrl);
+        book.fileName = name;
+        book.fileType = fileType;
+        if (detectedPages > 0) book.totalPages = detectedPages;
+        await refreshLocalFilesCache();
+        saveState(`📚 "${book.title}" anexado (${fileType.toUpperCase()})! Toque em Ler Agora.`);
+        updateDashboard();
+        renderLeitura();
+      } catch (err) {
+        alert("Erro ao salvar arquivo localmente: " + err.message);
+      } finally {
+        pendingAttachBookId = null;
+      }
+    }
+
+    async function removeBookLocalFile(bookId) {
+      if (!confirm("Remover o arquivo anexado deste aparelho? (Seu progresso de páginas continuará salvo.)")) return;
+      await deleteBookFileIDB(bookId);
+      const bk = state.books.find(b => b.id === bookId);
+      if (bk) { bk.fileName = ""; bk.fileType = ""; }
+      await refreshLocalFilesCache();
+      saveState("Arquivo removido deste aparelho.");
+      renderLeitura();
+    }
+
+    function setBookDriveLink(bookId) {
+      const bk = state.books.find(b => b.id === bookId);
+      if (!bk) return;
+      const url = prompt("Link opcional do livro no Google Drive (útil para baixar em outro aparelho):", bk.driveUrl || "");
+      if (url === null) return;
+      bk.driveUrl = url.trim();
+      saveState(bk.driveUrl ? "Link do Drive salvo no livro!" : "Link removido.");
+      renderLeitura();
+    }
+
+    function getBookPagesRead(book, pagesByBook) {
+      const fromLogs = pagesByBook[book.id] || 0;
+      return Math.max(fromLogs, book.currentPage || 0, book.maxPageReached || 0);
+    }
+
     function renderLeitura() {
       const sel = document.getElementById("readBookSelect");
       if (state.books.length) {
-        sel.innerHTML = state.books.map(b => `<option value="${b.id}">${escapeHtml(b.title)} (${b.category === 'Área' ? 'Da Área' : 'Geral'})</option>`).join("");
+        sel.innerHTML = state.books.map(b => `<option value="${b.id}">${b.order ? '#' + String(b.order).padStart(2,'0') + ' ' : ''}${escapeHtml(b.title)}</option>`).join("");
       } else {
         sel.innerHTML = `<option value="">Cadastre um livro ao lado primeiro →</option>`;
       }
@@ -3260,7 +3803,8 @@
 
       const pagesByBook = {};
       state.readingLogs.forEach(r => { pagesByBook[r.bookId] = (pagesByBook[r.bookId] || 0) + r.pages; });
-      const doneBooks = state.books.filter(b => b.totalPages > 0 && (pagesByBook[b.id] || 0) >= b.totalPages).length;
+      const doneBooks = state.books.filter(b => b.totalPages > 0 && getBookPagesRead(b, pagesByBook) >= b.totalPages).length;
+      const attachedCount = Object.keys(localBookFilesMeta).length;
 
       document.getElementById("readKpiTotal").textContent = totalPages.toLocaleString("pt-BR");
       document.getElementById("readKpiDays").textContent = `${daysSet.size} dia(s) de leitura`;
@@ -3268,42 +3812,136 @@
       document.getElementById("readKpiWeek").textContent = weekPages.toLocaleString("pt-BR");
       document.getElementById("readKpiWeekGoal").textContent = `Meta: ${goalP} págs/sem`;
       document.getElementById("readKpiBooks").textContent = state.books.length;
-      document.getElementById("readKpiBooksSub").textContent = `${doneBooks} concluído(s)`;
+      document.getElementById("readKpiBooksSub").textContent = `${doneBooks} concluído(s) • ${attachedCount} anexado(s)`;
 
+      // Render "Continuar Leitura" Hero Banner
+      const heroWrap = document.getElementById("nowReadingHeroWrap");
+      const activeBook =
+        state.books.find(b => {
+          const r = getBookPagesRead(b, pagesByBook);
+          return r > 0 && (!b.totalPages || r < b.totalPages);
+        }) ||
+        state.books.find(b => !!localBookFilesMeta[b.id]) ||
+        state.books[0];
+
+      if (activeBook) {
+        const readP = getBookPagesRead(activeBook, pagesByBook);
+        const pct = activeBook.totalPages > 0 ? Math.min(100, (readP / activeBook.totalPages) * 100) : 0;
+        const meta = localBookFilesMeta[activeBook.id];
+        const coverInner = (meta && meta.coverDataUrl)
+          ? `<img src="${meta.coverDataUrl}" alt="Capa" />`
+          : `<span class="cover-num">#${String(activeBook.order || 1).padStart(2,'0')}</span><span class="cover-mini-title">${escapeHtml(activeBook.title)}</span>`;
+        const primaryBtn = meta
+          ? `<button type="button" class="btn-read-cta" onclick="openBookReader(${activeBook.id})">📖 ${readP > 0 ? 'Continuar (Pág. ' + readP + ')' : 'Abrir e Ler Agora'}</button>`
+          : `<button type="button" class="btn-read-cta" onclick="triggerAttachBookFile(${activeBook.id})">📎 Anexar EPUB / PDF</button>`;
+
+        heroWrap.innerHTML = `
+          <div class="now-reading-hero">
+            <div class="nr-cover" style="${meta && meta.coverDataUrl ? '' : 'background:' + (activeBook.coverColor || 'linear-gradient(155deg,#1d4ed8,#0f172a)')}">${coverInner}</div>
+            <div class="nr-meta">
+              <div class="nr-kicker">${readP > 0 ? '📖 Leitura em Andamento' : '🚀 Próximo Livro da Trilha'} ${activeBook.phase ? '• ' + escapeHtml(activeBook.phase.split('–')[0].trim()) : ''}</div>
+              <div class="nr-title">${escapeHtml(activeBook.title)}</div>
+              <div class="nr-author">${escapeHtml(activeBook.author || 'Livro da Estante')} ${meta ? '• <strong style="color:#86efac;">' + meta.fileType.toUpperCase() + ' salvo no aparelho ✓</strong>' : '• Nenhum arquivo anexado neste aparelho'}</div>
+              <div class="nr-prog-row">
+                <span>Pág. ${readP} ${activeBook.totalPages ? 'de ' + activeBook.totalPages : ''}</span>
+                <span>${activeBook.totalPages ? pct.toFixed(0) + '%' : ''}</span>
+              </div>
+              <div class="nr-track"><div class="nr-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+            </div>
+            <div class="nr-actions">
+              ${primaryBtn}
+            </div>
+          </div>
+        `;
+      } else {
+        heroWrap.innerHTML = "";
+      }
+
+      // Filter books
       const catF = document.getElementById("bookFilterCat").value;
-      const filteredBooks = state.books.filter(b => catF === "all" || b.category === catF);
+      const filteredBooks = state.books.filter(b => {
+        if (catF !== "all" && b.category !== catF) return false;
+        const readP = getBookPagesRead(b, pagesByBook);
+        const isDone = b.totalPages > 0 && readP >= b.totalPages;
+        if (currentPhaseFilter === "attached") return !!localBookFilesMeta[b.id];
+        if (currentPhaseFilter === "done") return isDone;
+        if (currentPhaseFilter !== "all") return (b.phase || "").startsWith(currentPhaseFilter);
+        return true;
+      });
+
       const bGrid = document.getElementById("booksGrid");
       if (!filteredBooks.length) {
-        bGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Nenhum livro cadastrado ainda. Use o formulário acima para adicionar seus livros técnicos ou de leitura geral!</div>`;
+        bGrid.innerHTML = `<div class="empty-state">Nenhum livro encontrado para este filtro.</div>`;
       } else {
-        bGrid.innerHTML = filteredBooks.map(b => {
-          const read = pagesByBook[b.id] || 0;
-          const pct = b.totalPages > 0 ? Math.min(100, (read / b.totalPages) * 100) : 0;
-          const isDone = b.totalPages > 0 && read >= b.totalPages;
-          const catBadge = b.category === "Área" ? `<span class="badge badge-esp">🔬 Da Área</span>` : `<span class="badge badge-bas">📘 Geral</span>`;
-          return `
-            <div class="book-card ${isDone ? 'done' : ''}">
-              <div class="book-card-top">
-                <div>
-                  <div class="book-title">${escapeHtml(b.title)}</div>
-                  <div style="margin-top:4px;">${catBadge} ${isDone ? '<span class="badge badge-rev">✓ Concluído</span>' : ''}</div>
+        // Group by phase
+        const phases = [...new Set(filteredBooks.map(b => b.phase || "📚 Meus Livros Extras"))];
+        bGrid.innerHTML = phases.map(ph => {
+          const pBooks = filteredBooks.filter(b => (b.phase || "📚 Meus Livros Extras") === ph);
+          const cardsHtml = pBooks.map(b => {
+            const readP = getBookPagesRead(b, pagesByBook);
+            const pct = b.totalPages > 0 ? Math.min(100, (readP / b.totalPages) * 100) : 0;
+            const isDone = b.totalPages > 0 && readP >= b.totalPages;
+            const meta = localBookFilesMeta[b.id];
+            const catBadge = b.category === "Área" ? `<span class="badge badge-esp">🔬 Da Área</span>` : `<span class="badge badge-bas">📘 Geral</span>`;
+            const fmtBadge = meta
+              ? `<span class="fmt-badge">${meta.fileType.toUpperCase()} ✓</span>`
+              : `<span class="fmt-badge missing">Sem arquivo</span>`;
+            const coverStyle = meta && meta.coverDataUrl ? "" : `background:${b.coverColor || 'linear-gradient(155deg,#1d4ed8,#0f172a)'};`;
+            const coverContent = meta && meta.coverDataUrl
+              ? `<img src="${meta.coverDataUrl}" alt="Capa" />`
+              : `<span class="cover-num">${b.order ? '#' + String(b.order).padStart(2,'0') : '📚'}</span><span class="cover-mini-title">${escapeHtml(b.title)}</span>`;
+
+            const mainAction = meta
+              ? `<button type="button" class="btn-shelf-read" onclick="openBookReader(${b.id})">📖 ${readP > 0 ? 'Continuar' : 'Ler Agora'}</button>
+                 <button type="button" class="btn-shelf-icon" onclick="triggerAttachBookFile(${b.id})" title="Trocar arquivo EPUB/PDF">🔄</button>
+                 <button type="button" class="btn-shelf-icon" onclick="removeBookLocalFile(${b.id})" title="Remover arquivo deste aparelho">🗑️</button>`
+              : `<button type="button" class="btn-shelf-attach" onclick="triggerAttachBookFile(${b.id})">📎 Anexar EPUB / PDF</button>`;
+
+            const driveBtn = b.driveUrl
+              ? `<a class="btn-shelf-icon" href="${escapeHtml(b.driveUrl)}" target="_blank" rel="noopener" title="Abrir backup no Drive" style="text-decoration:none;">☁️↗</a>`
+              : `<button type="button" class="btn-shelf-icon" onclick="setBookDriveLink(${b.id})" title="Salvar link do arquivo no Google Drive">☁️</button>`;
+
+            return `
+              <div class="shelf-card ${isDone ? 'done' : ''} ${meta ? 'has-file' : ''}">
+                <div class="book-cover-thumb" style="${coverStyle}" onclick="${meta ? 'openBookReader(' + b.id + ')' : 'triggerAttachBookFile(' + b.id + ')'}" title="${meta ? 'Abrir no leitor' : 'Clique para anexar EPUB ou PDF'}">
+                  ${coverContent}
                 </div>
-                <button class="btn-del" onclick="deleteBook(${b.id})" title="Remover livro">✕</button>
+                <div class="shelf-info">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                      <div class="shelf-title">${escapeHtml(b.title)}</div>
+                      <button class="btn-del" style="padding:2px 6px; font-size:0.72rem;" onclick="deleteBook(${b.id})" title="Remover livro da estante">✕</button>
+                    </div>
+                    ${b.author ? `<div class="shelf-author">${escapeHtml(b.author)}</div>` : ''}
+                    <div class="shelf-badges" style="margin-top:5px;">
+                      ${catBadge}
+                      ${fmtBadge}
+                      ${isDone ? '<span class="badge badge-rev">✓ Concluído</span>' : ''}
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.77rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+                      <span>Pág. ${readP} ${b.totalPages > 0 ? '/ ' + b.totalPages : ''}</span>
+                      <span>${b.totalPages > 0 ? pct.toFixed(0) + '%' : ''}</span>
+                    </div>
+                    ${b.totalPages > 0 ? `<div class="gbar-track"><div class="gbar-fill" style="width:${pct.toFixed(1)}%; background:${isDone ? '#16a34a' : '#2563eb'};"></div></div>` : ''}
+                    <div class="shelf-actions">
+                      ${mainAction}
+                      ${driveBtn}
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-top:4px;">
-                <span>${read} ${b.totalPages > 0 ? '/ ' + b.totalPages : ''} págs lidas</span>
-                <span>${b.totalPages > 0 ? pct.toFixed(0) + '%' : 'Acompanhamento livre'}</span>
-              </div>
-              ${b.totalPages > 0 ? `<div class="gbar-track"><div class="gbar-fill" style="width:${pct.toFixed(1)}%; background:${isDone ? '#16a34a' : '#2563eb'};"></div></div>` : ''}
-            </div>
-          `;
+            `;
+          }).join("");
+          return `<div class="phase-heading">▸ ${escapeHtml(ph)}</div><div class="shelf-grid">${cardsHtml}</div>`;
         }).join("");
       }
 
       document.getElementById("readHistLbl").textContent = `${state.readingLogs.length} registro(s)`;
       const tbody = document.getElementById("readHistoryBody");
       if (!state.readingLogs.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhuma leitura registrada ainda.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhuma leitura registrada ainda. Anexe um EPUB ou PDF acima e comece a ler para contar automaticamente!</td></tr>`;
       } else {
         const sorted = [...state.readingLogs].sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
         tbody.innerHTML = sorted.map(r => {
@@ -3325,8 +3963,10 @@
     }
 
     function deleteBook(id) {
-      if (!confirm("Remover este livro da lista? (O histórico de páginas lidas continuará salvo.)")) return;
+      if (!confirm("Remover este livro da estante? (O histórico de páginas lidas continuará salvo.)")) return;
       state.books = state.books.filter(b => b.id !== id);
+      deleteBookFileIDB(id).catch(() => {});
+      delete localBookFilesMeta[id];
       saveState("Livro removido!");
       updateDashboard();
       renderLeitura();
@@ -3337,6 +3977,307 @@
       saveState("Registro de leitura removido!");
       updateDashboard();
       renderLeitura();
+    }
+
+    // ==========================================
+    // EMBEDDED READER ENGINE (PDF.js & EPUB.js)
+    // ==========================================
+    let readerCtx = {
+      bookId: null,
+      type: null,       // 'pdf' | 'epub'
+      pdfDoc: null,
+      epubBook: null,
+      rendition: null,
+      currentPage: 1,
+      totalPages: 1,
+      pdfScale: 1.25,
+      epubFontSize: 105,
+      theme: localStorage.getItem("reader_theme_v1") || "sepia",
+      rendering: false
+    };
+
+    function updateReaderTodayBadge() {
+      const today = todayISO();
+      const todaySum = state.readingLogs.filter(r => r.date === today).reduce((a,b) => a + b.pages, 0);
+      document.getElementById("readerTodayPill").textContent = `+${todaySum} pág(s) hoje ✓`;
+    }
+
+    function updateReaderProgressUI(pageNum, totalNum) {
+      readerCtx.currentPage = pageNum;
+      readerCtx.totalPages = Math.max(1, totalNum || 1);
+      const pct = Math.min(100, (readerCtx.currentPage / readerCtx.totalPages) * 100);
+      document.getElementById("readerPageInput").value = readerCtx.currentPage;
+      document.getElementById("readerPageInput").max = readerCtx.totalPages;
+      document.getElementById("readerTotalPagesLbl").textContent = `/ ${readerCtx.totalPages}`;
+      document.getElementById("readerPctLbl").textContent = `(${pct.toFixed(0)}%)`;
+      document.getElementById("readerProgFill").style.width = `${pct.toFixed(1)}%`;
+      document.getElementById("rBtnPrev").disabled = readerCtx.currentPage <= 1;
+      document.getElementById("rBtnNext").disabled = readerCtx.currentPage >= readerCtx.totalPages;
+      updateReaderTodayBadge();
+    }
+
+    function recordAutoPageAdvance(newPage, epubCfi, isManualJump) {
+      const book = state.books.find(b => b.id === readerCtx.bookId);
+      if (!book) return;
+      const prevMax = book.maxPageReached || 0;
+      book.currentPage = newPage;
+      if (epubCfi) book.epubCfi = epubCfi;
+      if (readerCtx.totalPages > 0 && (!book.totalPages || readerCtx.type === "pdf")) {
+        book.totalPages = readerCtx.totalPages;
+      }
+
+      if (newPage > prevMax) {
+        const delta = newPage - prevMax;
+        book.maxPageReached = newPage;
+        // Count automatically when advancing organically (up to 6 pages at a time; huge jumps just sync position)
+        if (!isManualJump && delta <= 6) {
+          const today = todayISO();
+          let existingAuto = state.readingLogs.find(r => r.date === today && r.bookId === book.id && r.auto);
+          if (existingAuto) {
+            existingAuto.pages += delta;
+            if (!existingAuto.userNote) existingAuto.obs = `Leitura automática (até pág. ${newPage})`;
+          } else {
+            state.readingLogs.push({
+              id: Date.now(),
+              date: today,
+              bookId: book.id,
+              pages: delta,
+              obs: `Leitura automática (até pág. ${newPage})`,
+              auto: true
+            });
+          }
+        } else if (isManualJump && delta > 6) {
+          showToast(`Posição sincronizada na pág. ${newPage} (salto não somado à meta de hoje).`);
+        }
+      }
+      saveState();
+      updateReaderTodayBadge();
+    }
+
+    function setReaderTheme(theme) {
+      readerCtx.theme = theme;
+      try { localStorage.setItem("reader_theme_v1", theme); } catch (e) {}
+      const ov = document.getElementById("readerOverlay");
+      ov.classList.remove("theme-light", "theme-sepia", "theme-dark");
+      ov.classList.add("theme-" + theme);
+      document.getElementById("rThemeLight").classList.toggle("active", theme === "light");
+      document.getElementById("rThemeSepia").classList.toggle("active", theme === "sepia");
+      document.getElementById("rThemeDark").classList.toggle("active", theme === "dark");
+
+      if (readerCtx.rendition) {
+        const styles = {
+          light: { body: { background: "#f8fafc", color: "#0f172a" } },
+          sepia: { body: { background: "#f4ecd8", color: "#433422" } },
+          dark:  { body: { background: "#111827", color: "#e5e7eb" } }
+        };
+        readerCtx.rendition.themes.register(theme, styles[theme]);
+        readerCtx.rendition.themes.select(theme);
+      }
+    }
+
+    function adjustReaderScale(dir) {
+      if (readerCtx.type === "pdf") {
+        readerCtx.pdfScale = Math.max(0.7, Math.min(2.6, readerCtx.pdfScale + dir * 0.2));
+        renderPdfPage(readerCtx.currentPage);
+      } else if (readerCtx.type === "epub" && readerCtx.rendition) {
+        readerCtx.epubFontSize = Math.max(80, Math.min(180, readerCtx.epubFontSize + dir * 12));
+        readerCtx.rendition.themes.fontSize(readerCtx.epubFontSize + "%");
+      }
+    }
+
+    async function openBookReader(bookId) {
+      const book = state.books.find(b => b.id === Number(bookId));
+      if (!book) return;
+      const rec = await getBookFileIDB(book.id);
+      if (!rec || !rec.blob) {
+        showToast("Anexe o arquivo EPUB ou PDF deste livro neste aparelho primeiro.");
+        triggerAttachBookFile(book.id);
+        return;
+      }
+
+      const ov = document.getElementById("readerOverlay");
+      const loading = document.getElementById("readerLoading");
+      const loadTxt = document.getElementById("readerLoadingText");
+      document.getElementById("readerBookTitle").textContent = book.title;
+      document.getElementById("pdfCanvasWrap").style.display = "none";
+      document.getElementById("epubViewer").style.display = "none";
+      document.getElementById("epubViewer").innerHTML = "";
+      loading.style.display = "flex";
+      loadTxt.textContent = `Carregando ${rec.fileType.toUpperCase()}...`;
+      ov.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setReaderTheme(readerCtx.theme);
+
+      readerCtx.bookId = book.id;
+      readerCtx.type = rec.fileType;
+
+      try {
+        const ab = await rec.blob.arrayBuffer();
+        if (rec.fileType === "pdf") {
+          await ensurePdfJs();
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: ab }).promise;
+          readerCtx.pdfDoc = pdfDoc;
+          const startPage = Math.max(1, Math.min(pdfDoc.numPages, book.currentPage || 1));
+          readerCtx.totalPages = pdfDoc.numPages;
+          if (book.totalPages !== pdfDoc.numPages) {
+            book.totalPages = pdfDoc.numPages;
+            saveState();
+          }
+          document.getElementById("pdfCanvasWrap").style.display = "flex";
+          loading.style.display = "none";
+          await renderPdfPage(startPage);
+        } else {
+          await ensureEpubJs();
+          const ebk = window.ePub(ab);
+          readerCtx.epubBook = ebk;
+          const viewerEl = document.getElementById("epubViewer");
+          viewerEl.style.display = "block";
+          const rendition = ebk.renderTo("epubViewer", {
+            width: "100%",
+            height: "100%",
+            spread: "none",
+            flow: "paginated"
+          });
+          readerCtx.rendition = rendition;
+          setReaderTheme(readerCtx.theme);
+          rendition.themes.fontSize(readerCtx.epubFontSize + "%");
+
+          // Bind swipe inside EPUB iframe for Android touchscreens
+          rendition.on("touchstart", (e) => {
+            if (e.changedTouches && e.changedTouches[0]) window._epubTouchX = e.changedTouches[0].screenX;
+          });
+          rendition.on("touchend", (e) => {
+            if (!e.changedTouches || !e.changedTouches[0] || typeof window._epubTouchX !== "number") return;
+            const dx = e.changedTouches[0].screenX - window._epubTouchX;
+            if (dx < -45) readerNextPage();
+            else if (dx > 45) readerPrevPage();
+            window._epubTouchX = null;
+          });
+
+          if (book.epubCfi) await rendition.display(book.epubCfi);
+          else await rendition.display();
+
+          loading.style.display = "none";
+
+          // Generate virtual locations (1024 chars/page) in background for exact consistent paging
+          await ebk.ready;
+          const locs = await ebk.locations.generate(1024);
+          const totalVirtual = Math.max(1, locs.length);
+          readerCtx.totalPages = totalVirtual;
+          if (!book.totalPages || book.totalPages < 10) book.totalPages = totalVirtual;
+
+          rendition.on("relocated", (location) => {
+            const cfi = location.start && location.start.cfi ? location.start.cfi : "";
+            const pct = cfi ? ebk.locations.percentageFromCfi(cfi) : 0;
+            const curP = Math.max(1, Math.min(readerCtx.totalPages, Math.round(pct * readerCtx.totalPages) || 1));
+            updateReaderProgressUI(curP, readerCtx.totalPages);
+            recordAutoPageAdvance(curP, cfi, false);
+          });
+
+          const curLoc = rendition.currentLocation();
+          const curCfi = curLoc && curLoc.start ? curLoc.start.cfi : book.epubCfi;
+          const pctNow = curCfi ? ebk.locations.percentageFromCfi(curCfi) : 0;
+          const curPNow = Math.max(1, Math.min(totalVirtual, Math.round(pctNow * totalVirtual) || (book.currentPage || 1)));
+          updateReaderProgressUI(curPNow, totalVirtual);
+        }
+      } catch (err) {
+        loading.style.display = "none";
+        alert("Não foi possível abrir o livro: " + err.message);
+        closeBookReader();
+      }
+    }
+
+    async function renderPdfPage(pageNum) {
+      if (!readerCtx.pdfDoc || readerCtx.rendering) return;
+      readerCtx.rendering = true;
+      try {
+        const p = Math.max(1, Math.min(readerCtx.pdfDoc.numPages, pageNum));
+        const page = await readerCtx.pdfDoc.getPage(p);
+        const stage = document.getElementById("readerStage");
+        const baseVp = page.getViewport({ scale: 1 });
+        const fitScale = Math.min(2.2, (Math.max(300, stage.clientWidth - 28) / baseVp.width)) * (readerCtx.pdfScale / 1.25);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vp = page.getViewport({ scale: fitScale * dpr });
+        const canvas = document.getElementById("pdfCanvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        canvas.style.width = (vp.width / dpr) + "px";
+        canvas.style.height = (vp.height / dpr) + "px";
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        updateReaderProgressUI(p, readerCtx.pdfDoc.numPages);
+        document.getElementById("pdfCanvasWrap").scrollTop = 0;
+      } finally {
+        readerCtx.rendering = false;
+      }
+    }
+
+    function readerNextPage() {
+      if (readerCtx.type === "pdf" && readerCtx.pdfDoc) {
+        if (readerCtx.currentPage < readerCtx.totalPages) {
+          const nextP = readerCtx.currentPage + 1;
+          renderPdfPage(nextP).then(() => recordAutoPageAdvance(nextP, "", false));
+        }
+      } else if (readerCtx.type === "epub" && readerCtx.rendition) {
+        readerCtx.rendition.next();
+      }
+    }
+
+    function readerPrevPage() {
+      if (readerCtx.type === "pdf" && readerCtx.pdfDoc) {
+        if (readerCtx.currentPage > 1) {
+          const prevP = readerCtx.currentPage - 1;
+          renderPdfPage(prevP).then(() => recordAutoPageAdvance(prevP, "", false));
+        }
+      } else if (readerCtx.type === "epub" && readerCtx.rendition) {
+        readerCtx.rendition.prev();
+      }
+    }
+
+    function readerJumpToPage(val) {
+      const target = parseInt(val);
+      if (isNaN(target) || target < 1 || target > readerCtx.totalPages) return;
+      if (readerCtx.type === "pdf" && readerCtx.pdfDoc) {
+        renderPdfPage(target).then(() => recordAutoPageAdvance(target, "", true));
+      } else if (readerCtx.type === "epub" && readerCtx.epubBook && readerCtx.rendition) {
+        const cfi = readerCtx.epubBook.locations.cfiFromPercentage((target - 1) / Math.max(1, readerCtx.totalPages));
+        if (cfi) {
+          readerCtx.rendition.display(cfi);
+          recordAutoPageAdvance(target, cfi, true);
+        }
+      }
+    }
+
+    function addReaderQuickNote() {
+      const book = state.books.find(b => b.id === readerCtx.bookId);
+      if (!book) return;
+      const txt = prompt(`Anotar reflexão / citação (Pág. ${readerCtx.currentPage} de ${book.title}):`, "");
+      if (!txt || !txt.trim()) return;
+      const today = todayISO();
+      let existing = state.readingLogs.find(r => r.date === today && r.bookId === book.id && r.auto);
+      if (existing) {
+        existing.userNote = true;
+        existing.obs = (existing.obs && !existing.obs.startsWith("Leitura automática") ? existing.obs + " | " : "") + `[Pág. ${readerCtx.currentPage}] ` + txt.trim();
+      } else {
+        state.readingLogs.push({
+          id: Date.now(), date: today, bookId: book.id, pages: 1,
+          obs: `[Pág. ${readerCtx.currentPage}] ` + txt.trim(), auto: true, userNote: true
+        });
+      }
+      saveState("✍️ Anotação salva no seu histórico de leitura!");
+    }
+
+    function closeBookReader() {
+      document.getElementById("readerOverlay").classList.remove("open");
+      document.body.style.overflow = "";
+      if (readerCtx.epubBook) {
+        try { readerCtx.epubBook.destroy(); } catch (e) {}
+      }
+      readerCtx.pdfDoc = null;
+      readerCtx.epubBook = null;
+      readerCtx.rendition = null;
+      readerCtx.bookId = null;
+      updateDashboard();
+      if (currentView === "leitura") renderLeitura();
     }
 
     // ==========================================
@@ -3515,17 +4456,50 @@
     document.getElementById("revFilterBloco").addEventListener("change", renderRevisao);
 
 
-    // Leitura Diária & Discursivas Listeners
+    // Leitura Diária, Anexos EPUB/PDF & Leitor Listeners
+    document.getElementById("bookFileInput").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f) handleBookFileSelected(f);
+    });
+
+    // Swipe gesture on PDF canvas for Android
+    document.getElementById("pdfCanvasWrap").addEventListener("touchstart", (e) => {
+      if (e.changedTouches && e.changedTouches[0]) window._pdfTouchX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById("pdfCanvasWrap").addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches[0] || typeof window._pdfTouchX !== "number") return;
+      const dx = e.changedTouches[0].screenX - window._pdfTouchX;
+      if (dx < -55) readerNextPage();
+      else if (dx > 55) readerPrevPage();
+      window._pdfTouchX = null;
+    }, { passive: true });
+
+    // Keyboard navigation when reader is open (PC)
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("readerOverlay").classList.contains("open")) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") readerNextPage();
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") readerPrevPage();
+      else if (e.key === "Escape") closeBookReader();
+    });
+
     document.getElementById("bookForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const title = document.getElementById("bookTitle").value.trim();
+      const author = (document.getElementById("bookAuthor").value || "").trim();
       const category = document.getElementById("bookCat").value;
       const totalPages = parseInt(document.getElementById("bookTotalPages").value) || 0;
       if (!title) return;
-      state.books.push({ id: Date.now(), title, category, totalPages });
+      state.books.push({
+        id: Date.now(), order: state.books.length + 1, phase: "📚 Meus Livros Extras",
+        title, author, category, totalPages,
+        currentPage: 0, maxPageReached: 0, epubCfi: "", fileName: "", fileType: "", driveUrl: "",
+        coverColor: "linear-gradient(155deg,#1d4ed8,#0f172a)"
+      });
       document.getElementById("bookTitle").value = "";
+      document.getElementById("bookAuthor").value = "";
       document.getElementById("bookTotalPages").value = "";
-      saveState("📚 Livro cadastrado!");
+      saveState("📚 Livro adicionado à estante!");
       updateDashboard();
       renderLeitura();
     });
@@ -3581,7 +4555,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "backup_central_estudos_v13.json"; a.click();
+      a.href = url; a.download = "backup_central_estudos_v14.json"; a.click();
       URL.revokeObjectURL(url);
       showToast("Backup exportado!");
     });
@@ -3663,6 +4637,7 @@
     document.getElementById("readDate").value = todayISO();
     document.getElementById("discDate").value = todayISO();
     updateFormPreview();
+    refreshLocalFilesCache().then(() => { if (currentView === "leitura") renderLeitura(); });
     updateDashboard();
     switchView("conteudos");
     if (cloudCfg.url) {
