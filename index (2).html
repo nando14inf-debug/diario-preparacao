@@ -2810,11 +2810,24 @@
 
           if (forceOverwrite || remoteTs > localTs) {
             const localQuoteIdx = state.quoteIdx;
+            const prevBooks = state.books || [];
+            const prevReadLogs = state.readingLogs || [];
             state = { ...state, ...data.state, updatedAt: remoteTs };
+            if (!Array.isArray(state.books) || !state.books.length) {
+              state.books = prevBooks.length
+                ? prevBooks
+                : DEFAULT_20_BOOKS.map(b => ({ ...b, currentPage: 0, maxPageReached: 0, epubCfi: "", fileName: "", fileType: "", driveUrl: "" }));
+            }
+            if (!Array.isArray(state.readingLogs)) state.readingLogs = prevReadLogs;
+            if (!Array.isArray(state.courses)) state.courses = [];
+            if (!Array.isArray(state.discursivas)) state.discursivas = [];
+            if (!state.studyLinks) state.studyLinks = {};
+            if (!state.goals) state.goals = { weeklyQuestions: 150, weeklyPages: 70 };
             if (typeof localQuoteIdx === "number" && localQuoteIdx >= 0) state.quoteIdx = localQuoteIdx;
             if (state.theme === "dark") document.body.classList.add("dark");
             else document.body.classList.remove("dark");
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            await refreshLocalFilesCache();
             updateDashboard();
             switchView(currentView);
             setSyncStatus("synced", `Dados baixados da nuvem às ${nowStr}.`);
@@ -3030,7 +3043,7 @@
 
     function openConteudosFiltered(prio) {
       document.getElementById("prioFilter").value = prio;
-      switchView("inicio");
+      switchView("conteudos");
     }
 
     // ==========================================
@@ -3928,7 +3941,7 @@
 
       if (view === "questoes") renderQuestionsModule();
       else if (view === "cursos") renderCursos();
-      else if (view === "leitura") renderLeitura();
+      else if (view === "leitura") { renderLeitura(); refreshLocalFilesCache().then(() => { if (currentView === "leitura") renderLeitura(); }); }
       else if (view === "bibliografia") renderBibliografia();
       else if (view === "revisao") renderRevisao();
       else if (view === "conteudos") renderChecklist();
@@ -4409,6 +4422,16 @@
       renderLeitura();
     }
 
+    function getLocalFileMeta(book) {
+      if (!book) return null;
+      if (localBookFilesMeta[book.id]) return localBookFilesMeta[book.id];
+      if (book.fileName) {
+        const found = Object.values(localBookFilesMeta).find(m => m.fileName === book.fileName);
+        if (found) return found;
+      }
+      return null;
+    }
+
     function getBookPagesRead(book, pagesByBook) {
       const fromLogs = pagesByBook[book.id] || 0;
       return Math.max(fromLogs, book.currentPage || 0, book.maxPageReached || 0);
@@ -4455,7 +4478,7 @@
       if (activeBook) {
         const readP = getBookPagesRead(activeBook, pagesByBook);
         const pct = activeBook.totalPages > 0 ? Math.min(100, (readP / activeBook.totalPages) * 100) : 0;
-        const meta = localBookFilesMeta[activeBook.id];
+        const meta = getLocalFileMeta(activeBook);
         const coverInner = (meta && meta.coverDataUrl)
           ? `<img src="${meta.coverDataUrl}" alt="Capa" />`
           : `<span class="cover-num">#${String(activeBook.order || 1).padStart(2,'0')}</span><span class="cover-mini-title">${escapeHtml(activeBook.title)}</span>`;
@@ -4509,7 +4532,7 @@
             const readP = getBookPagesRead(b, pagesByBook);
             const pct = b.totalPages > 0 ? Math.min(100, (readP / b.totalPages) * 100) : 0;
             const isDone = b.totalPages > 0 && readP >= b.totalPages;
-            const meta = localBookFilesMeta[b.id];
+            const meta = getLocalFileMeta(b);
             const catBadge = b.category === "Área" ? `<span class="badge badge-esp">🔬 Da Área</span>` : `<span class="badge badge-bas">📘 Geral</span>`;
             const fmtBadge = meta
               ? `<span class="fmt-badge">${meta.fileType.toUpperCase()} ✓</span>`
@@ -4761,7 +4784,11 @@
     async function openBookReader(bookId) {
       const book = state.books.find(b => b.id === Number(bookId));
       if (!book) return;
-      const rec = await getBookFileIDB(book.id);
+      let rec = await getBookFileIDB(book.id);
+      if ((!rec || !rec.blob) && book.fileName) {
+        const metaMatch = Object.entries(localBookFilesMeta).find(([, m]) => m.fileName === book.fileName);
+        if (metaMatch) rec = await getBookFileIDB(Number(metaMatch[0]));
+      }
       if (!rec || !rec.blob) {
         showToast("Anexe o arquivo EPUB ou PDF deste livro neste aparelho primeiro.");
         triggerAttachBookFile(book.id);
@@ -5558,7 +5585,7 @@
     updateFormPreview();
     refreshLocalFilesCache().then(() => { if (currentView === "leitura") renderLeitura(); });
     updateDashboard();
-    switchView("conteudos");
+    switchView("inicio");
     if (cloudCfg.url) {
       pullFromCloud(false);
     } else {
