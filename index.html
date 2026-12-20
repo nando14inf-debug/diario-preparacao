@@ -1064,6 +1064,322 @@
       .tab-btn { white-space: nowrap; flex-shrink: 0; }
     }
 
+  
+    /* v15: Mobile-First Reader Ergonomics (Large Text, Real PDF Zoom, Compact Bars, Aa Popover) */
+    .reader-topbar {
+      padding: 8px 12px !important;
+      padding-top: calc(8px + env(safe-area-inset-top)) !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+    }
+    .reader-top-left { gap: 8px !important; }
+    .reader-controls { flex-wrap: nowrap !important; gap: 6px !important; }
+    .reader-stage { padding: 6px 8px !important; }
+    #pdfCanvas {
+      max-width: none !important;
+      height: auto;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      border-radius: 4px;
+      background: #fff;
+      display: block;
+    }
+    #pdfCanvasWrap {
+      align-items: safe center !important;
+      justify-content: flex-start !important;
+      padding: 4px;
+    }
+    #epubViewer {
+      max-width: 820px;
+      width: 100%;
+      height: 100%;
+    }
+    .reader-settings-pop {
+      position: fixed;
+      top: calc(54px + env(safe-area-inset-top));
+      right: 12px;
+      z-index: 520;
+      width: 270px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reader-settings-pop.open { display: flex; }
+    .rsp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rsp-lbl { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--text-soft); }
+    .rsp-btns { display: flex; gap: 6px; flex: 1; justify-content: flex-end; }
+    .rsp-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 7px 11px; border-radius: 9px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .rsp-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .reader-bottombar {
+      padding: 8px 12px !important;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+    @media (max-width: 720px) {
+      .reader-stage { padding: 0 !important; }
+      #epubViewer { max-width: 100% !important; border-radius: 0 !important; }
+      .reader-book-name { max-width: 125px !important; font-size: 0.84rem !important; }
+      .reader-live-pill { font-size: 0.72rem !important; padding: 2px 7px !important; }
+      .r-btn { padding: 7px 10px !important; font-size: 0.82rem !important; min-height: 36px; }
+      .r-nav-btn { min-width: 72px !important; padding: 9px 12px !important; font-size: 0.86rem !important; }
+      .reader-page-jump { font-size: 0.82rem !important; }
+      .reader-page-jump input { width: 52px !important; padding: 5px 4px !important; font-size: 15px !important; }
+    }
+
+  
+    /* ==========================================
+       v16: REPAGINAÇÃO NOTION/LINEAR + SIDEBAR + BOTTOM NAV + CURSOS
+       ========================================== */
+    :root {
+      --sidebar-w: 240px;
+      --topbar-h: 58px;
+    }
+    body {
+      background: var(--bg);
+      padding-bottom: 40px;
+    }
+    /* Hide old top hero & old horizontal nav */
+    header.hero, nav.main-nav { display: none !important; }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .app-sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      padding: 16px 12px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .sb-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 10px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .sb-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f294d, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .sb-brand-txt { min-width: 0; }
+    .sb-brand-title { font-size: 0.92rem; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .sb-brand-sub { font-size: 0.72rem; color: var(--text-soft); font-weight: 600; }
+
+    .sb-nav {
+      display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto;
+    }
+    .sb-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 10px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      text-align: left; transition: all 0.16s; width: 100%;
+    }
+    .sb-item:hover { background: var(--surface-alt); color: var(--text); }
+    .sb-item.active {
+      background: var(--accent-soft); color: var(--accent); font-weight: 800;
+    }
+    .sb-item-left { display: flex; align-items: center; gap: 10px; }
+    .sb-footer {
+      padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* Main Workspace Area */
+    .app-main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .slim-topbar {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    body.dark .slim-topbar { background: rgba(17, 27, 46, 0.88); }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-crumb { font-size: 0.98rem; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tb-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text-muted); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all 0.16s;
+    }
+    .tb-pill:hover { border-color: var(--accent); color: var(--text); }
+    .tb-icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; cursor: pointer; transition: all 0.16s;
+    }
+    .tb-icon-btn:hover { border-color: var(--accent); }
+
+    /* Container override inside new shell */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto !important;
+      padding: 22px 24px 60px !important;
+    }
+
+    /* Compact Chemistry Hero Card (ONLY on Início tab!) */
+    .home-chem-hero {
+      background-color: #091938;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20360%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3C%21--%20Vibrant%20Deep%20Science%20Gradient%20--%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27skyBg%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23091938%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2738%25%27%20stop-color%3D%27%2313386b%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2772%25%27%20stop-color%3D%27%230d5e7a%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231e3a8a%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%0A%20%20%20%20%3C%21--%20Ambient%20Light%20Orbs%20--%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27aura1%27%20cx%3D%2778%25%27%20cy%3D%2732%25%27%20r%3D%2740%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.52%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%232563eb%27%20stop-opacity%3D%270.18%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23091938%27%20stop-opacity%3D%270%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27aura2%27%20cx%3D%2722%25%27%20cy%3D%2782%25%27%20r%3D%2742%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2310b981%27%20stop-opacity%3D%270.44%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23059669%27%20stop-opacity%3D%270.12%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23091938%27%20stop-opacity%3D%270%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27aura3%27%20cx%3D%2756%25%27%20cy%3D%2716%25%27%20r%3D%2730%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23f59e0b%27%20stop-opacity%3D%270.34%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23091938%27%20stop-opacity%3D%270%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%0A%20%20%20%20%3C%21--%203D%20Glossy%20Atom%20Spheres%20--%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomC%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23cbd5e1%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2732%25%27%20stop-color%3D%27%23475569%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2778%25%27%20stop-color%3D%27%231e293b%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23020617%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomO%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23fecaca%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2728%25%27%20stop-color%3D%27%23ef4444%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2775%25%27%20stop-color%3D%27%23b91c1c%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23450a0a%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomN%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23bae6fd%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2730%25%27%20stop-color%3D%27%233b82f6%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2775%25%27%20stop-color%3D%27%231d4ed8%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23172554%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomH%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2740%25%27%20stop-color%3D%27%23e2e8f0%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2782%25%27%20stop-color%3D%27%2394a3b8%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23475569%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomS%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23fef08a%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2735%25%27%20stop-color%3D%27%23f59e0b%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2780%25%27%20stop-color%3D%27%23b45309%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23451a03%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%27atomCl%27%20cx%3D%2732%25%27%20cy%3D%2728%25%27%20r%3D%2768%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23bbf7d0%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2732%25%27%20stop-color%3D%27%2322c55e%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2778%25%27%20stop-color%3D%27%2315803d%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23052e16%27/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%0A%20%20%20%20%3C%21--%203D%20Cylindrical%20Bond%20Gradient%20--%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27bondCyl%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%270%25%27%20y2%3D%27100%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23e2e8f0%27%20stop-opacity%3D%270.95%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%2394a3b8%27%20stop-opacity%3D%270.88%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23334155%27%20stop-opacity%3D%270.9%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%0A%20%20%20%20%3C%21--%20Lab%20Glassware%20Liquid%20Gradients%20--%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27liqCyan%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%270%25%27%20y2%3D%27100%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%270.78%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230284c7%27%20stop-opacity%3D%270.88%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27liqEmerald%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%270%25%27%20y2%3D%27100%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2334d399%27%20stop-opacity%3D%270.78%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23059669%27%20stop-opacity%3D%270.88%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%27liqAmber%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%270%25%27%20y2%3D%27100%25%27%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23fbbf24%27%20stop-opacity%3D%270.78%27/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23d97706%27%20stop-opacity%3D%270.88%27/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%0A%20%20%20%20%3Cfilter%20id%3D%27softShadow%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%0A%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%270%27%20dy%3D%276%27%20stdDeviation%3D%276%27%20flood-color%3D%27%23020617%27%20flood-opacity%3D%270.45%27/%3E%0A%20%20%20%20%3C/filter%3E%0A%20%20%3C/defs%3E%0A%0A%20%20%3Crect%20width%3D%271440%27%20height%3D%27360%27%20fill%3D%27url%28%23skyBg%29%27/%3E%0A%20%20%3Crect%20width%3D%271440%27%20height%3D%27360%27%20fill%3D%27url%28%23aura1%29%27/%3E%0A%20%20%3Crect%20width%3D%271440%27%20height%3D%27360%27%20fill%3D%27url%28%23aura2%29%27/%3E%0A%20%20%3Crect%20width%3D%271440%27%20height%3D%27360%27%20fill%3D%27url%28%23aura3%29%27/%3E%0A%0A%20%20%3C%21--%20Subtle%20glowing%20chromatogram%20%26%20spectral%20baseline%20--%3E%0A%20%20%3Cpath%20d%3D%27M0%2C308%20L85%2C308%20L108%2C305%20L122%2C248%20L136%2C306%20L210%2C308%20L242%2C304%20L260%2C202%20L278%2C306%20L370%2C308%20L415%2C305%20L430%2C256%20L445%2C306%20L555%2C308%20L615%2C304%20L630%2C218%20L645%2C306%20L790%2C308%20L836%2C304%20L854%2C188%20L872%2C306%20L985%2C308%20L1115%2C305%20L1130%2C235%20L1145%2C306%20L1440%2C308%27%20fill%3D%27none%27%20stroke%3D%27%2334d399%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27/%3E%0A%20%20%3Cpath%20d%3D%27M0%2C320%20L190%2C320%20L204%2C274%20L218%2C320%20L520%2C320%20L535%2C264%20L550%2C320%20L920%2C320%20L934%2C270%20L948%2C320%20L1440%2C320%27%20fill%3D%27none%27%20stroke%3D%27%2338bdf8%27%20stroke-opacity%3D%270.26%27%20stroke-width%3D%272%27/%3E%0A%0A%20%20%3C%21--%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%20%20%20CENTER-RIGHT%3A%203D%20BALL-AND-STICK%20ORGANIC%20MOLECULE%20%28CAFFEINE/AROMATIC%20INSPIRED%29%0A%20%20%20%20%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20--%3E%0A%20%20%3Cg%20transform%3D%27translate%28795%2C%2022%29%27%20filter%3D%27url%28%23softShadow%29%27%3E%0A%20%20%20%20%3C%21--%203D%20Bonds%20%28sticks%29%20--%3E%0A%20%20%20%20%3Cg%20stroke%3D%27url%28%23bondCyl%29%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%3E%0A%20%20%20%20%20%20%3C%21--%206-member%20ring%20--%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27110%27%20y1%3D%2768%27%20x2%3D%27176%27%20y2%3D%2744%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27176%27%20y1%3D%2744%27%20x2%3D%27236%27%20y2%3D%2786%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27236%27%20y1%3D%2786%27%20x2%3D%27228%27%20y2%3D%27158%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27228%27%20y1%3D%27158%27%20x2%3D%27162%27%20y2%3D%27184%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27162%27%20y1%3D%27184%27%20x2%3D%27102%27%20y2%3D%27140%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27102%27%20y1%3D%27140%27%20x2%3D%27110%27%20y2%3D%2768%27/%3E%0A%20%20%20%20%20%20%3C%21--%20Double%20bond%20accent%20--%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27176%27%20y1%3D%2756%27%20x2%3D%27224%27%20y2%3D%2790%27%20stroke-width%3D%273.5%27%20stroke%3D%27%23bae6fd%27%20stroke-opacity%3D%270.7%27/%3E%0A%20%20%20%20%20%20%3C%21--%20Side%20chains%20--%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27110%27%20y1%3D%2768%27%20x2%3D%2752%27%20y2%3D%2742%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27176%27%20y1%3D%2744%27%20x2%3D%27196%27%20y2%3D%274%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27236%27%20y1%3D%2786%27%20x2%3D%27298%27%20y2%3D%2764%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27298%27%20y1%3D%2764%27%20x2%3D%27338%27%20y2%3D%27102%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27228%27%20y1%3D%27158%27%20x2%3D%27282%27%20y2%3D%27196%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27162%27%20y1%3D%27184%27%20x2%3D%27152%27%20y2%3D%27238%27/%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%27102%27%20y1%3D%27140%27%20x2%3D%2744%27%20y2%3D%27164%27/%3E%0A%20%20%20%20%3C/g%3E%0A%0A%20%20%20%20%3C%21--%203D%20Glossy%20Atoms%20%28back%20to%20front%20for%20depth%29%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27196%27%20cy%3D%274%27%20r%3D%2712%27%20fill%3D%27url%28%23atomH%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2752%27%20cy%3D%2742%27%20r%3D%2717%27%20fill%3D%27url%28%23atomO%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2744%27%20cy%3D%27164%27%20r%3D%2715%27%20fill%3D%27url%28%23atomCl%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27152%27%20cy%3D%27238%27%20r%3D%2717%27%20fill%3D%27url%28%23atomO%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27282%27%20cy%3D%27196%27%20r%3D%2714%27%20fill%3D%27url%28%23atomH%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27338%27%20cy%3D%27102%27%20r%3D%2718%27%20fill%3D%27url%28%23atomS%29%27/%3E%0A%0A%20%20%20%20%3C%21--%20Ring%20Core%20Atoms%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27110%27%20cy%3D%2768%27%20r%3D%2720%27%20fill%3D%27url%28%23atomC%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27176%27%20cy%3D%2744%27%20r%3D%2721%27%20fill%3D%27url%28%23atomN%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27236%27%20cy%3D%2786%27%20r%3D%2722%27%20fill%3D%27url%28%23atomC%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27228%27%20cy%3D%27158%27%20r%3D%2721%27%20fill%3D%27url%28%23atomN%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27162%27%20cy%3D%27184%27%20r%3D%2720%27%20fill%3D%27url%28%23atomC%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27102%27%20cy%3D%27140%27%20r%3D%2719%27%20fill%3D%27url%28%23atomC%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27298%27%20cy%3D%2764%27%20r%3D%2719%27%20fill%3D%27url%28%23atomO%29%27/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%20%20%20%20FAR%20RIGHT%3A%203D%20SCIENTIFIC%20LAB%20APPARATUS%20%28MICROSCOPE%20%2B%20HPLC/SPECTROMETER%20%2B%20FLASKS%29%0A%20%20%20%20%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20--%3E%0A%20%20%3C%21--%20Analytical%20Instrument%20/%20HPLC-MS%20Unit%20%28Bottom%20Right%29%20--%3E%0A%20%20%3Cg%20transform%3D%27translate%281150%2C%20178%29%27%20filter%3D%27url%28%23softShadow%29%27%3E%0A%20%20%20%20%3C%21--%20Main%20Chassis%20--%3E%0A%20%20%20%20%3Crect%20x%3D%270%27%20y%3D%2734%27%20width%3D%27126%27%20height%3D%2774%27%20rx%3D%2710%27%20fill%3D%27%231e293b%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2710%27%20y%3D%2744%27%20width%3D%2756%27%20height%3D%2734%27%20rx%3D%275%27%20fill%3D%27%230f172a%27%20stroke%3D%27%2338bdf8%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%3C%21--%20Mini%20live%20spectrum%20on%20screen%20--%3E%0A%20%20%20%20%3Cpolyline%20points%3D%2714%2C72%2022%2C72%2027%2C54%2032%2C72%2039%2C72%2044%2C48%2049%2C72%2056%2C64%2062%2C72%27%20fill%3D%27none%27%20stroke%3D%27%2334d399%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%3C%21--%20Status%20LEDs%20%26%20Keypad%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2784%27%20cy%3D%2752%27%20r%3D%274%27%20fill%3D%27%2322c55e%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2798%27%20cy%3D%2752%27%20r%3D%274%27%20fill%3D%27%2338bdf8%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27112%27%20cy%3D%2752%27%20r%3D%274%27%20fill%3D%27%23fbbf24%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2778%27%20y%3D%2764%27%20width%3D%2738%27%20height%3D%2714%27%20rx%3D%273%27%20fill%3D%27%23334155%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2710%27%20y%3D%2788%27%20width%3D%27106%27%20height%3D%2710%27%20rx%3D%274%27%20fill%3D%27%23334155%27/%3E%0A%20%20%20%20%3C%21--%20Solvent%20Bottles%20on%20top%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2716%27%20y%3D%276%27%20width%3D%2722%27%20height%3D%2728%27%20rx%3D%274%27%20fill%3D%27url%28%23liqCyan%29%27%20stroke%3D%27%23bae6fd%27%20stroke-width%3D%271.2%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2746%27%20y%3D%2710%27%20width%3D%2722%27%20height%3D%2724%27%20rx%3D%274%27%20fill%3D%27url%28%23liqEmerald%29%27%20stroke%3D%27%23a7f3d0%27%20stroke-width%3D%271.2%27/%3E%0A%20%20%20%20%3Crect%20x%3D%2776%27%20y%3D%278%27%20width%3D%2722%27%20height%3D%2726%27%20rx%3D%274%27%20fill%3D%27url%28%23liqAmber%29%27%20stroke%3D%27%23fde68a%27%20stroke-width%3D%271.2%27/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%203D%20Microscope%20%28Far%20Right%20Upper%29%20--%3E%0A%20%20%3Cg%20transform%3D%27translate%281292%2C%2034%29%27%20filter%3D%27url%28%23softShadow%29%27%3E%0A%20%20%20%20%3C%21--%20Base%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%27M16%2C162%20L104%2C162%20C110%2C162%20114%2C156%20112%2C150%20L102%2C138%20L22%2C138%20Z%27%20fill%3D%27%23334155%27%20stroke%3D%27%2394a3b8%27%20stroke-width%3D%271.8%27/%3E%0A%20%20%20%20%3C%21--%20Curved%20Arm%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%27M84%2C138%20C108%2C118%20110%2C66%2078%2C46%20L68%2C58%20C90%2C74%2088%2C110%2070%2C128%20Z%27%20fill%3D%27%23475569%27%20stroke%3D%27%23cbd5e1%27%20stroke-width%3D%271.6%27/%3E%0A%20%20%20%20%3C%21--%20Stage%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2722%27%20y%3D%27106%27%20width%3D%2758%27%20height%3D%277%27%20rx%3D%273%27%20fill%3D%27%230ea5e9%27/%3E%0A%20%20%20%20%3C%21--%20Objective%20Lens%20Tube%20--%3E%0A%20%20%20%20%3Cg%20transform%3D%27rotate%28-22%2C%2054%2C%2062%29%27%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2744%27%20y%3D%2718%27%20width%3D%2720%27%20height%3D%2764%27%20rx%3D%274%27%20fill%3D%27%23e2e8f0%27%20stroke%3D%27%2364748b%27%20stroke-width%3D%271.8%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2747%27%20y%3D%274%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272%27%20fill%3D%27%231e293b%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2748%27%20y%3D%2782%27%20width%3D%2712%27%20height%3D%2714%27%20rx%3D%272%27%20fill%3D%27%2338bdf8%27/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C%21--%20Focus%20Knob%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2788%27%20cy%3D%27102%27%20r%3D%279%27%20fill%3D%27%23fbbf24%27%20stroke%3D%27%23fef08a%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%203D%20Volumetric%20%26%20Erlenmeyer%20Flasks%20%28Center-Bottom-Right%29%20--%3E%0A%20%20%3Cg%20transform%3D%27translate%281045%2C%20198%29%27%20filter%3D%27url%28%23softShadow%29%27%3E%0A%20%20%20%20%3C%21--%20Erlenmeyer%20with%20emerald%20liquid%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%27M30%2C0%20L50%2C0%20M34%2C0%20L34%2C26%20L8%2C82%20C5%2C89%2010%2C96%2018%2C96%20L62%2C96%20C70%2C96%2075%2C89%2072%2C82%20L46%2C26%20L46%2C0%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.08%29%27%20stroke%3D%27%23e0f2fe%27%20stroke-width%3D%272.2%27/%3E%0A%20%20%20%20%3Cpath%20d%3D%27M20%2C62%20Q40%2C54%2060%2C62%20L68%2C80%20C70%2C86%2066%2C91%2060%2C91%20L20%2C91%20C14%2C91%2010%2C86%2012%2C80%20Z%27%20fill%3D%27url%28%23liqEmerald%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2734%27%20cy%3D%2776%27%20r%3D%273%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.7%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2748%27%20cy%3D%2769%27%20r%3D%272.4%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.7%27/%3E%0A%20%20%20%20%3C%21--%20Round-bottom%20flask%20with%20cyan%20liquid%20--%3E%0A%20%20%20%20%3Cg%20transform%3D%27translate%2858%2C%2012%29%27%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2718%27%20y%3D%270%27%20width%3D%2712%27%20height%3D%2726%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.08%29%27%20stroke%3D%27%23bae6fd%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2724%27%20cy%3D%2752%27%20r%3D%2728%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.08%29%27%20stroke%3D%27%23bae6fd%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%27M0%2C52%20A24%2C24%200%200%2C0%2048%2C52%20Q24%2C44%200%2C52%20Z%27%20fill%3D%27url%28%23liqCyan%29%27/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2716%27%20cy%3D%2742%27%20rx%3D%275%27%20ry%3D%279%27%20transform%3D%27rotate%28-25%2C16%2C42%29%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.28%27/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20Left%20Subtle%203D%20Molecule%20Accent%20%28Water%20/%20Tetrahedral%29%20--%3E%0A%20%20%3Cg%20transform%3D%27translate%2824%2C%2024%29%27%20opacity%3D%270.52%27%3E%0A%20%20%20%20%3Cline%20x1%3D%2746%27%20y1%3D%2746%27%20x2%3D%2718%27%20y2%3D%2784%27%20stroke%3D%27url%28%23bondCyl%29%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27/%3E%0A%20%20%20%20%3Cline%20x1%3D%2746%27%20y1%3D%2746%27%20x2%3D%2786%27%20y2%3D%2770%27%20stroke%3D%27url%28%23bondCyl%29%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27/%3E%0A%20%20%20%20%3Cline%20x1%3D%2746%27%20y1%3D%2746%27%20x2%3D%2752%27%20y2%3D%2710%27%20stroke%3D%27url%28%23bondCyl%29%27%20stroke-width%3D%274.5%27%20stroke-linecap%3D%27round%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2752%27%20cy%3D%2710%27%20r%3D%279%27%20fill%3D%27url%28%23atomH%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2718%27%20cy%3D%2784%27%20r%3D%2711%27%20fill%3D%27url%28%23atomH%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2786%27%20cy%3D%2770%27%20r%3D%2711%27%20fill%3D%27url%28%23atomH%29%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2746%27%20cy%3D%2746%27%20r%3D%2716%27%20fill%3D%27url%28%23atomN%29%27/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C%21--%20Glowing%20Particles%20--%3E%0A%20%20%3Cg%20fill%3D%27%23fef08a%27%20fill-opacity%3D%270.72%27%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27520%27%20cy%3D%2746%27%20r%3D%272.4%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27740%27%20cy%3D%2762%27%20r%3D%272%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%271110%27%20cy%3D%2748%27%20r%3D%272.6%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%271245%27%20cy%3D%2796%27%20r%3D%272%27/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%27660%27%20cy%3D%27140%27%20r%3D%271.8%27/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(9, 25, 56, 0.22);
+    }
+    .home-chem-hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(9,25,56,0.86) 0%, rgba(9,25,56,0.58) 58%, rgba(9,25,56,0.22) 100%);
+      pointer-events: none;
+    }
+    .home-hero-inner {
+      position: relative; z-index: 2; max-width: 720px;
+    }
+    .home-hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; color: #bae6fd; margin-bottom: 10px;
+    }
+    .home-hero-title {
+      font-size: 1.65rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4); margin-bottom: 12px;
+    }
+    .home-quote-bar {
+      background: rgba(9, 20, 42, 0.56);
+      border-left: 3.5px solid #fbbf24;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .home-quote-bar .quote-text { font-size: 0.92rem; }
+    .home-quote-bar .quote-author { font-size: 0.78rem; margin-top: 2px; }
+
+    /* Home Grid & Courses */
+    .home-two-col {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 18px;
+    }
+    .home-courses-preview {
+      display: flex; flex-direction: column; gap: 9px; margin-top: 10px;
+    }
+    .hc-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 13px; border-radius: 11px; background: var(--surface-alt); border: 1px solid var(--border);
+    }
+
+    /* Cursos Online Module */
+    .course-form-grid {
+      display: grid; grid-template-columns: 1.5fr 1.1fr 140px 1.2fr auto; gap: 10px; align-items: end;
+    }
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .course-card-head {
+      padding: 16px 20px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .course-card-body { padding: 14px 20px 18px; }
+    .lesson-add-bar {
+      display: grid; grid-template-columns: 1.6fr 135px 1.2fr auto; gap: 8px; align-items: end;
+      background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 11px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .lesson-row {
+      display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px;
+      border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border);
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .lesson-row.done { background: rgba(22, 163, 74, 0.06); border-color: rgba(22, 163, 74, 0.25); }
+    .lesson-main { flex: 1; min-width: 220px; }
+    .lesson-title { font-size: 0.94rem; font-weight: 700; color: var(--text); cursor: pointer; }
+    .lesson-row.done .lesson-title { text-decoration: line-through; color: var(--text-soft); }
+    .lesson-meta { font-size: 0.78rem; color: var(--text-soft); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lesson-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge-curso { background: #e0e7ff; color: #3730a3; }
+    body.dark .badge-curso { background: #312e81; color: #c7d2fe; }
+
+    /* Mobile Bottom Nav & "Mais" Sheet */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+    }
+    .mb-btn {
+      border: none; background: transparent; color: var(--text-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 2px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      position: relative;
+    }
+    .mb-btn .mb-ico { font-size: 1.2rem; line-height: 1; }
+    .mb-btn.active { color: var(--accent); font-weight: 800; }
+    .mb-dot {
+      position: absolute; top: 4px; right: 24%; width: 8px; height: 8px;
+      border-radius: 50%; background: #dc2626; display: none;
+    }
+    .mb-dot.show { display: block; }
+
+    .more-sheet-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .more-sheet-btn {
+      display: flex; align-items: center; gap: 10px; padding: 14px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: left;
+    }
+    .more-sheet-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .app-sidebar { display: none; }
+      .app-main { margin-left: 0; padding-bottom: 72px; }
+      .mobile-bottom-nav { display: grid; }
+      .slim-topbar { padding: 0 14px; }
+      .container { padding: 14px 14px 36px !important; }
+      .home-two-col, .course-form-grid, .lesson-add-bar { grid-template-columns: 1fr; }
+      .home-chem-hero { padding: 20px 18px; }
+      .home-hero-title { font-size: 1.32rem; }
+      .tb-date-pill { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1090,167 +1406,286 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Global Dashboard (All 4 cards + 4 group bars linked to their tabs) -->
-    <section class="card">
-      <div class="global-header">
-        <h2>Progresso Geral</h2>
-        <span class="global-pct" id="globalPct">0.0%</span>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="globalBar"></div></div>
-
-      <div class="kpi-grid-4">
-        <div class="kpi" onclick="openConteudosFiltered('all')" title="Ir para a aba Conteúdos">
-          <div class="kpi-label">Concluídos</div>
-          <div class="kpi-val green" id="kpiDone">0 / 0</div>
-          <div class="kpi-sub" id="kpiPendSub">0 pendentes</div>
-        </div>
-
-        <div class="kpi-split" onclick="switchView('questoes')" title="Ir para a aba Questões e Estatísticas">
-          <div class="kpi-split-top">
-            <div class="kpi-label">Questões Totais</div>
-            <div class="kpi-val blue" id="kpiQTotal">0</div>
-            <div class="kpi-sub" id="kpiQDaySub">Média: 0/dia</div>
-          </div>
-          <div class="kpi-split-bottom">
-            <div class="kpi-split-cell">
-              <span class="mini-lbl">Acertos Totais</span>
-              <span class="mini-val" style="color:var(--green);" id="kpiQCor">0</span>
-              <span class="mini-sub" style="color:var(--green);" id="kpiQRate">—</span>
-            </div>
-            <div class="kpi-split-cell">
-              <span class="mini-lbl">Erros Totais</span>
-              <span class="mini-val" style="color:var(--red);" id="kpiQWrg">0</span>
-              <span class="mini-sub" style="color:var(--red);" id="kpiQErrRate">—</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="kpi" onclick="switchView('provas')" title="Ir para a aba Provas">
-          <div class="kpi-label">Provas</div>
-          <div class="kpi-val" id="kpiProv">0%</div>
-          <div class="kpi-sub" id="kpiProvSub">0 / 17 • Média: —</div>
-        </div>
-
-        <div class="kpi" onclick="switchView('revisao')" title="Ir para a aba Revisão">
-          <div class="kpi-label">Revisão</div>
-          <div class="kpi-val amber" id="kpiRevDue">0 p/ hoje</div>
-          <div class="kpi-sub" id="kpiRevSub">0 revisões feitas</div>
+    <div class="app-shell">
+    <!-- Fixed Left Sidebar (Desktop/Tablet) -->
+    <aside class="app-sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">🧪</div>
+        <div class="sb-brand-txt">
+          <div class="sb-brand-title">Diário de Preparação</div>
+          <div class="sb-brand-sub">Química & Perícia</div>
         </div>
       </div>
 
-      <!-- Radar Inteligente: Foco do Dia -->
-      <div class="radar-strip" id="radarStrip">
-        <span class="radar-label">🎯 Foco do Dia:</span>
-        <span class="radar-chip">Carregando recomendações...</span>
+      <div class="sb-nav">
+        <button class="sb-item active" data-view="inicio" onclick="switchView('inicio')">
+          <span class="sb-item-left"><span>🏠</span> Início</span>
+        </button>
+        <button class="sb-item" data-view="conteudos" onclick="switchView('conteudos')">
+          <span class="sb-item-left"><span>📚</span> Conteúdos</span>
+          <span class="tab-badge">168</span>
+        </button>
+        <button class="sb-item" data-view="cursos" onclick="switchView('cursos')">
+          <span class="sb-item-left"><span>🎓</span> Cursos</span>
+          <span class="tab-badge" id="sbCursosBadge">0</span>
+        </button>
+        <button class="sb-item" data-view="revisao" onclick="switchView('revisao')">
+          <span class="sb-item-left"><span>🔁</span> Revisão</span>
+          <span class="tab-badge" id="sbRevBadge">0</span>
+        </button>
+        <button class="sb-item" data-view="questoes" onclick="switchView('questoes')">
+          <span class="sb-item-left"><span>📊</span> Questões</span>
+        </button>
+        <button class="sb-item" data-view="provas" onclick="switchView('provas')">
+          <span class="sb-item-left"><span>📝</span> Provas</span>
+          <span class="tab-badge" id="sbProvasBadge">17</span>
+        </button>
+        <button class="sb-item" data-view="leitura" onclick="switchView('leitura')">
+          <span class="sb-item-left"><span>📖</span> Leitura</span>
+        </button>
+        <button class="sb-item" data-view="bibliografia" onclick="switchView('bibliografia')">
+          <span class="sb-item-left"><span>🗂️</span> Biblioteca</span>
+        </button>
       </div>
 
-      <div class="group-bars">
-        <div class="gbar-item" onclick="openConteudosFiltered('G1')" title="Filtrar Grupo 1 em Conteúdos">
-          <div class="gbar-top"><span>🔴 Grupo 1 – Máxima</span><span id="txtG1">0%</span></div>
-          <div class="gbar-track"><div class="gbar-fill fill-g1" id="barG1" style="width:0%"></div></div>
+      <div class="sb-footer">
+        <button class="sb-item" onclick="openSettingsModal()">
+          <span class="sb-item-left"><span>⚙️</span> Configurações</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <!-- Slim Top Utility Bar -->
+      <div class="slim-topbar">
+        <div class="topbar-left">
+          <span class="topbar-crumb" id="topbarTitle">🏠 Início • Painel de Química</span>
         </div>
-        <div class="gbar-item" onclick="openConteudosFiltered('G2')" title="Filtrar Grupo 2 em Conteúdos">
-          <div class="gbar-top"><span>🟠 Grupo 2 – Média</span><span id="txtG2">0%</span></div>
-          <div class="gbar-track"><div class="gbar-fill fill-g2" id="barG2" style="width:0%"></div></div>
-        </div>
-        <div class="gbar-item" onclick="openConteudosFiltered('G3')" title="Filtrar Grupo 3 em Conteúdos">
-          <div class="gbar-top"><span>🔵 Grupo 3 – Baixa</span><span id="txtG3">0%</span></div>
-          <div class="gbar-track"><div class="gbar-fill fill-g3" id="barG3" style="width:0%"></div></div>
-        </div>
-        <div class="gbar-item" onclick="switchView('provas')" title="Abrir aba Provas">
-          <div class="gbar-top"><span>📝 Provas Resolvidas</span><span id="txtPr">0%</span></div>
-          <div class="gbar-track"><div class="gbar-fill fill-pr" id="barPr" style="width:0%"></div></div>
+        <div class="topbar-right">
+          <span class="tb-pill tb-date-pill" id="topbarDate">📅 --/--/----</span>
+          <button class="tb-pill" id="btnCloudSyncTop" onclick="document.getElementById('btnCloudSync').click()" title="Sincronização na nuvem">
+            <span class="sync-dot" id="syncDotTop"></span>
+            <span id="syncBtnTextTop">☁️ Nuvem</span>
+          </button>
+          <button class="tb-icon-btn" onclick="document.getElementById('btnTheme').click()" title="Alternar tema claro/escuro">🌙</button>
+          <button class="tb-icon-btn" onclick="openSettingsModal()" title="Configurações, Backup e Guia">⚙️</button>
         </div>
       </div>
-    </section>
 
-    <!-- Constância (Heatmap) & Metas Semanais -->
-    <details class="constancy-box" id="constancyBox">
-      <summary>
-        <span>🔥 Constância & Metas da Semana</span>
-        <div class="constancy-summary-pills">
-          <span class="streak-pill" id="streakBadge">🔥 0 dias seguidos</span>
-          <span class="goal-mini-pill" id="goalQMini">Questões: 0 / 150</span>
-          <span class="goal-mini-pill" id="goalPMini">Leitura: 0 / 70 págs</span>
-          <span style="font-size:0.82rem; color:var(--text-soft);">▾</span>
-        </div>
-      </summary>
-      <div class="constancy-body">
-        <div>
-          <div style="font-size:0.82rem; font-weight:800; color:var(--text-soft); text-transform:uppercase; margin-bottom:8px;">Mapa de Atividade (Últimas 16 semanas)</div>
-          <div class="heatmap-wrap">
-            <div class="heatmap-grid" id="heatmapGrid"></div>
-          </div>
-          <div class="hm-legend">
-            <span>Menos</span>
-            <span class="hm-cell"></span>
-            <span class="hm-cell hm-l1"></span>
-            <span class="hm-cell hm-l2"></span>
-            <span class="hm-cell hm-l3"></span>
-            <span class="hm-cell hm-l4"></span>
-            <span>Mais</span>
-          </div>
-        </div>
-        <div class="goals-stack">
-          <div class="goal-card">
-            <div class="goal-card-top">
-              <span>📊 Meta Semanal de Questões</span>
-              <div>
-                <span id="goalQTxt">0 / 150</span>
-                <button class="goal-edit-btn" onclick="editWeeklyGoal('weeklyQuestions')">✎ Editar</button>
+      <main class="container">
+        <!-- VIEW 0: INÍCIO (DASHBOARD LIMPO + BANNER DE QUÍMICA) -->
+        <div id="viewInicio">
+          <!-- Dedicated Chemistry Hero Banner (ONLY on Início) -->
+          <section class="home-chem-hero">
+            <div class="home-hero-inner">
+              <div class="home-hero-tag">🧪 Perito Criminal • Química & Forense</div>
+              <h1 class="home-hero-title">Diário de Preparação: Honrando a Caminhada e Buscando o Extraordinário</h1>
+              <div class="home-quote-bar">
+                <div>
+                  <span class="quote-text" id="homeQuoteText"></span>
+                  <span class="quote-author" id="homeQuoteAuthor"></span>
+                </div>
+                <button class="quote-next" id="homeBtnNextQuote" onclick="document.getElementById('btnNextQuote').click()" title="Trocar frase motivacional">📅 --/--/----</button>
               </div>
             </div>
-            <div class="gbar-track"><div class="gbar-fill" id="goalQBar" style="width:0%; background:#2563eb;"></div></div>
+          </section>
+
+          <!-- Radar Inteligente: Foco do Dia -->
+          <div class="radar-strip" id="radarStrip" style="margin-top:0; margin-bottom:18px;">
+            <span class="radar-label">🎯 Foco do Dia:</span>
+            <span class="radar-chip">Carregando recomendações...</span>
           </div>
-          <div class="goal-card">
-            <div class="goal-card-top">
-              <span>📖 Meta Semanal de Leitura</span>
-              <div>
-                <span id="goalPTxt">0 / 70 págs</span>
-                <button class="goal-edit-btn" onclick="editWeeklyGoal('weeklyPages')">✎ Editar</button>
+
+          <!-- Progresso Geral + KPIs -->
+          <section class="card">
+            <div class="global-header">
+              <h2>📈 Progresso Geral</h2>
+              <span class="global-pct" id="globalPct">0.0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="globalBar"></div></div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi" onclick="openConteudosFiltered('all')" title="Ir para Conteúdos">
+                <div class="kpi-label">Concluídos</div>
+                <div class="kpi-val green" id="kpiDone">0 / 0</div>
+                <div class="kpi-sub" id="kpiPendSub">0 pendentes</div>
+              </div>
+
+              <div class="kpi-split" onclick="switchView('questoes')" title="Ir para Questões">
+                <div class="kpi-split-top">
+                  <div class="kpi-label">Questões Totais</div>
+                  <div class="kpi-val blue" id="kpiQTotal">0</div>
+                  <div class="kpi-sub" id="kpiQDaySub">Média: 0/dia</div>
+                </div>
+                <div class="kpi-split-bottom">
+                  <div class="kpi-split-cell">
+                    <span class="mini-lbl">Acertos</span>
+                    <span class="mini-val" style="color:var(--green);" id="kpiQCor">0</span>
+                    <span class="mini-sub" style="color:var(--green);" id="kpiQRate">—</span>
+                  </div>
+                  <div class="kpi-split-cell">
+                    <span class="mini-lbl">Erros</span>
+                    <span class="mini-val" style="color:var(--red);" id="kpiQWrg">0</span>
+                    <span class="mini-sub" style="color:var(--red);" id="kpiQErrRate">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi" onclick="switchView('provas')" title="Ir para Provas">
+                <div class="kpi-label">Provas</div>
+                <div class="kpi-val" id="kpiProv">0%</div>
+                <div class="kpi-sub" id="kpiProvSub">0 / 17 • Média: —</div>
+              </div>
+
+              <div class="kpi" onclick="switchView('revisao')" title="Ir para Revisão">
+                <div class="kpi-label">Revisão</div>
+                <div class="kpi-val amber" id="kpiRevDue">0 p/ hoje</div>
+                <div class="kpi-sub" id="kpiRevSub">0 revisões feitas</div>
               </div>
             </div>
-            <div class="gbar-track"><div class="gbar-fill" id="goalPBar" style="width:0%; background:#16a34a;"></div></div>
+
+            <div class="group-bars">
+              <div class="gbar-item" onclick="openConteudosFiltered('G1')">
+                <div class="gbar-top"><span>🔴 Grupo 1 – Máxima</span><span id="txtG1">0%</span></div>
+                <div class="gbar-track"><div class="gbar-fill fill-g1" id="barG1" style="width:0%"></div></div>
+              </div>
+              <div class="gbar-item" onclick="openConteudosFiltered('G2')">
+                <div class="gbar-top"><span>🟠 Grupo 2 – Média</span><span id="txtG2">0%</span></div>
+                <div class="gbar-track"><div class="gbar-fill fill-g2" id="barG2" style="width:0%"></div></div>
+              </div>
+              <div class="gbar-item" onclick="openConteudosFiltered('G3')">
+                <div class="gbar-top"><span>🔵 Grupo 3 – Baixa</span><span id="txtG3">0%</span></div>
+                <div class="gbar-track"><div class="gbar-fill fill-g3" id="barG3" style="width:0%"></div></div>
+              </div>
+              <div class="gbar-item" onclick="switchView('provas')">
+                <div class="gbar-top"><span>📝 Provas Resolvidas</span><span id="txtPr">0%</span></div>
+                <div class="gbar-track"><div class="gbar-fill fill-pr" id="barPr" style="width:0%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Constância (Heatmap) & Metas da Semana (Always visible & clean on Início) -->
+          <details class="constancy-box" id="constancyBox" open>
+            <summary>
+              <span>🔥 Constância & Metas da Semana</span>
+              <div class="constancy-summary-pills">
+                <span class="streak-pill" id="streakBadge">🔥 0 dias seguidos</span>
+                <span class="goal-mini-pill" id="goalQMini">Questões: 0 / 150</span>
+                <span class="goal-mini-pill" id="goalPMini">Leitura: 0 / 70 págs</span>
+              </div>
+            </summary>
+            <div class="constancy-body">
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; color:var(--text-soft); text-transform:uppercase; margin-bottom:8px;">Mapa de Atividade (Últimas 16 semanas)</div>
+                <div class="heatmap-wrap">
+                  <div class="heatmap-grid" id="heatmapGrid"></div>
+                </div>
+                <div class="hm-legend">
+                  <span>Menos</span>
+                  <span class="hm-cell"></span>
+                  <span class="hm-cell hm-l1"></span>
+                  <span class="hm-cell hm-l2"></span>
+                  <span class="hm-cell hm-l3"></span>
+                  <span class="hm-cell hm-l4"></span>
+                  <span>Mais</span>
+                </div>
+              </div>
+              <div class="goals-stack">
+                <div class="goal-card">
+                  <div class="goal-card-top">
+                    <span>📊 Meta Semanal de Questões</span>
+                    <div>
+                      <span id="goalQTxt">0 / 150</span>
+                      <button class="goal-edit-btn" onclick="editWeeklyGoal('weeklyQuestions')">✎ Editar</button>
+                    </div>
+                  </div>
+                  <div class="gbar-track"><div class="gbar-fill" id="goalQBar" style="width:0%; background:#2563eb;"></div></div>
+                </div>
+                <div class="goal-card">
+                  <div class="goal-card-top">
+                    <span>📖 Meta Semanal de Leitura</span>
+                    <div>
+                      <span id="goalPTxt">0 / 70 págs</span>
+                      <button class="goal-edit-btn" onclick="editWeeklyGoal('weeklyPages')">✎ Editar</button>
+                    </div>
+                  </div>
+                  <div class="gbar-track"><div class="gbar-fill" id="goalPBar" style="width:0%; background:#16a34a;"></div></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Cursos Online: Resumo Rápido na Home -->
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-size:1.05rem; font-weight:800;">🎓 Cursos Online & Aulas Recentes</h3>
+              <button type="button" class="btn-sm" onclick="switchView('cursos')">Gerenciar Cursos →</button>
+            </div>
+            <div class="home-courses-preview" id="homeCoursesPreview"></div>
+          </section>
+        </div>
+
+        <!-- Hidden legacy badges kept for JS compatibility -->
+        <span id="revTabBadge" style="display:none;">0</span>
+        <span id="provasTabBadge" style="display:none;">17</span>
+
+        <!-- VIEW: CURSOS ONLINE (INTEGRADO COM REVISÃO) -->
+        <div id="viewCursos" style="display:none;">
+          <div class="rev-summary-grid">
+            <div class="rev-kpi done">
+              <span class="rev-kpi-lbl">🎓 Cursos Ativos</span>
+              <span class="rev-kpi-val" style="color:var(--accent);" id="curKpiTotal">0</span>
+              <span class="rev-kpi-sub">Cadastrados na estante</span>
+            </div>
+            <div class="rev-kpi ok">
+              <span class="rev-kpi-lbl">✅ Aulas Concluídas</span>
+              <span class="rev-kpi-val" style="color:var(--green);" id="curKpiLessons">0</span>
+              <span class="rev-kpi-sub" id="curKpiLessonsSub">de 0 registradas</span>
+            </div>
+            <div class="rev-kpi today">
+              <span class="rev-kpi-lbl">📎 Materiais Anexados</span>
+              <span class="rev-kpi-val" style="color:var(--amber);" id="curKpiMats">0</span>
+              <span class="rev-kpi-sub">Integrados à Revisão</span>
+            </div>
           </div>
-        </div>
-      </div>
-    </details>
 
-    <!-- Didactic Guide (Clean punctuation!) -->
-    <details class="guide-box">
-      <summary>📘 Guia Didático: Estrutura em 3 Níveis, Ciclo de 18 Revisões e Biblioteca no Drive</summary>
-      <div class="guide-content">
-        <div class="guide-pill">
-          <span class="guide-pill-title">1. Conteúdos em 3 níveis → Revisão automática</span>
-          Os estudos foram subdivididos em <strong>22 tópicos</strong>, <strong>76 subtópicos</strong> e <strong>168 itens marcáveis</strong>. Ao marcar um item (ex.: 1.1.1), ele entra imediatamente na aba <strong>Revisão</strong>; se todos os itens de um subtópico (1.1.1, 1.1.2 e 1.1.3) forem concluídos <strong>no mesmo dia</strong>, eles se unificam automaticamente em um único card <strong>1.1</strong>.
-        </div>
-        <div class="guide-pill">
-          <span class="guide-pill-title">2. Ciclo de longo prazo (18 revisões)</span>
-          24h → 7d → 15d → 30d → 60d → 90d → 120d → 150d → 180d → 210d → 240d → 270d → 300d → 330d → 360d → 390d → 410d → 440d.
-        </div>
-        <div class="guide-pill">
-          <span class="guide-pill-title">3. Provas em duas partes</span>
-          Cada prova possui caixas para <strong>Parte Básica</strong> e <strong>Parte Específica</strong>. Ao marcar ambas, a prova é concluída automaticamente no painel geral.
-        </div>
-        <div class="guide-pill">
-          <span class="guide-pill-title">4. Pastas, Google Drive e Backup</span>
-          Na aba <strong>Bibliografia e Materiais</strong>, você conta com 2 cards independentes: <strong>Referências</strong> e <strong>Materiais Produzidos (Resumos e Anotações)</strong>, cada um com suas próprias pastas, links do <strong>Google Drive</strong> e filtros. Tudo entra no <strong>Exportar Backup</strong>.
-        </div>
-      </div>
-    </details>
+          <section class="card">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:13px;">➕ Cadastrar Novo Curso Online</h3>
+            <form id="courseForm" class="course-form-grid">
+              <div class="field-group">
+                <label for="courseName">Nome do Curso</label>
+                <input type="text" id="courseName" class="form-input" placeholder="Ex.: Cromatografia Aplicada à Perícia" required />
+              </div>
+              <div class="field-group">
+                <label for="coursePlatform">Plataforma / Professor</label>
+                <input type="text" id="coursePlatform" class="form-input" placeholder="Ex.: Estratégia / Prof. Carlos" />
+              </div>
+              <div class="field-group">
+                <label for="courseCat">Categoria</label>
+                <select id="courseCat" class="form-input">
+                  <option value="Específica">Específica</option>
+                  <option value="Básica">Básica</option>
+                  <option value="Complementar">Complementar</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="courseUrl">Link do Curso (opcional)</label>
+                <input type="url" id="courseUrl" class="form-input" placeholder="https://..." />
+              </div>
+              <button type="submit" class="btn-primary">Adicionar Curso</button>
+            </form>
+          </section>
 
-    <!-- Main Navigation -->
-    <nav class="main-nav">
-      <div class="tabs">
-        <button class="tab-btn active" data-view="conteudos">📚 Conteúdos <span class="tab-badge">168</span></button>
-        <button class="tab-btn" data-view="questoes">📊 Questões</button>
-        <button class="tab-btn" data-view="provas">📝 Provas & Discursivas <span class="tab-badge" id="provasTabBadge">17</span></button>
-        <button class="tab-btn" data-view="leitura">📖 Leitura Diária</button>
-        <button class="tab-btn" data-view="bibliografia">🗂️ Bibliografia</button>
-        <button class="tab-btn" data-view="revisao">🔁 Revisão <span class="tab-badge" id="revTabBadge">0</span></button>
-      </div>
-    </nav>
+          <div class="phase-pills" id="courseFilterPills" style="margin-bottom:14px;">
+            <button type="button" class="phase-pill active" onclick="setCourseFilter('all')">Todos</button>
+            <button type="button" class="phase-pill" onclick="setCourseFilter('Específica')">🔬 Específicas</button>
+            <button type="button" class="phase-pill" onclick="setCourseFilter('Básica')">📘 Básicas</button>
+            <button type="button" class="phase-pill" onclick="setCourseFilter('Complementar')">✨ Complementares</button>
+          </div>
+
+          <div id="coursesListContainer"></div>
+        </div>
 
     <!-- VIEW 1 & 3: CONTEÚDOS (3 NÍVEIS) / PROVAS & DISCURSIVAS -->
     <div id="viewChecklist">
@@ -1922,6 +2357,11 @@
               <option value="due">Urgentes (Atrasadas + Hoje)</option>
               <option value="ok">Somente Em Dia</option>
             </select>
+            <select id="revFilterSource" class="select-filter" onchange="renderRevisao()">
+              <option value="all">Tudo (Edital + Cursos)</option>
+              <option value="edital">📚 Apenas Edital</option>
+              <option value="curso">🎓 Apenas Cursos</option>
+            </select>
             <select id="revFilterBloco" class="select-filter">
               <option value="all">Básicas + Específicas</option>
               <option value="Específica">Apenas Específicas</option>
@@ -1933,7 +2373,76 @@
 
       <div id="revListContainer"></div>
     </div>
-  </main>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav">
+    <button class="mb-btn active" data-view="inicio" onclick="switchView('inicio')">
+      <span class="mb-ico">🏠</span><span>Início</span>
+    </button>
+    <button class="mb-btn" data-view="conteudos" onclick="switchView('conteudos')">
+      <span class="mb-ico">📚</span><span>Conteúdos</span>
+    </button>
+    <button class="mb-btn" data-view="revisao" onclick="switchView('revisao')">
+      <span class="mb-ico">🔁</span><span>Revisão</span>
+      <span class="mb-dot" id="mbRevDot"></span>
+    </button>
+    <button class="mb-btn" data-view="leitura" onclick="switchView('leitura')">
+      <span class="mb-ico">📖</span><span>Leitura</span>
+    </button>
+    <button class="mb-btn" id="mbMoreBtn" onclick="openMoreSheet()">
+      <span class="mb-ico">☰</span><span>Mais</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Mais Opções (Mobile) -->
+  <div class="modal-backdrop" id="moreSheetModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>☰ Mais Seções</h3>
+        <button class="modal-close" onclick="closeMoreSheet()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="more-sheet-grid">
+          <button class="more-sheet-btn" onclick="closeMoreSheet(); switchView('cursos');">🎓 Cursos Online</button>
+          <button class="more-sheet-btn" onclick="closeMoreSheet(); switchView('questoes');">📊 Questões</button>
+          <button class="more-sheet-btn" onclick="closeMoreSheet(); switchView('provas');">📝 Provas & Disc.</button>
+          <button class="more-sheet-btn" onclick="closeMoreSheet(); switchView('bibliografia');">🗂️ Biblioteca</button>
+          <button class="more-sheet-btn" style="grid-column:1/-1;" onclick="closeMoreSheet(); openSettingsModal();">⚙️ Configurações, Backup & Guia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configurações (Backup, Importar, Nuvem, Guia, Zerar) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ Configurações & Ferramentas</h3>
+        <button class="modal-close" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button class="btn-outline" onclick="closeSettingsModal(); document.getElementById('btnCloudSync').click();">☁️ Sincronizar Nuvem</button>
+          <button class="btn-outline" onclick="document.getElementById('btnTheme').click();">🌙 Alternar Tema</button>
+          <button class="btn-outline" onclick="document.getElementById('btnExport').click();">💾 Exportar Backup</button>
+          <button class="btn-outline" onclick="document.getElementById('btnImport').click();">📂 Importar Backup</button>
+        </div>
+        <details class="guide-box" style="margin:6px 0 0; box-shadow:none;">
+          <summary>📘 Guia Didático do Sistema</summary>
+          <div class="guide-content" style="grid-template-columns:1fr; margin-top:10px;">
+            <div class="guide-pill"><strong>1. Edital + Cursos → Revisão:</strong> Ao marcar itens do Edital ou aulas de Cursos como concluídos, eles entram automaticamente no ciclo de 18 revisões (24h → 440d), levando junto o link do material que você produziu.</div>
+            <div class="guide-pill"><strong>2. Leitura EPUB/PDF:</strong> Arquivos ficam salvos localmente no aparelho (IndexedDB) e o progresso de páginas sincroniza na Planilha Google.</div>
+          </div>
+        </details>
+        <div style="padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+          <button class="btn-del" onclick="closeSettingsModal(); document.getElementById('btnReset').click();">↺ Zerar Todos os Dados</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Anexar Material de Estudo (Link/Drive) -->
   <div class="modal-backdrop" id="linkModal">
@@ -1976,6 +2485,7 @@
             <option value="Específica">Apenas Específicas</option>
             <option value="Básica">Apenas Básicas</option>
             <option value="Provas">Apenas Provas</option>
+            <option value="Cursos">Apenas Cursos</option>
           </select>
           <button type="button" class="btn-outline" onclick="printErrorNotebook()">🖨️ Imprimir / PDF</button>
         </div>
@@ -2017,26 +2527,49 @@
     </div>
   </div>
 
-  <!-- Full-Screen Embedded Reader (EPUB & PDF) -->
+  <!-- Full-Screen Embedded Reader (EPUB & PDF – Mobile Optimized) -->
   <div class="reader-overlay" id="readerOverlay">
     <div class="reader-topbar">
       <div class="reader-top-left">
-        <button type="button" class="r-btn" onclick="closeBookReader()">← Estante</button>
+        <button type="button" class="r-btn" onclick="closeBookReader()" title="Voltar para a Estante">←</button>
         <span class="reader-book-name" id="readerBookTitle">Carregando...</span>
-        <span class="reader-live-pill" id="readerTodayPill">+0 págs hoje</span>
+        <span class="reader-live-pill" id="readerTodayPill">+0 págs</span>
       </div>
       <div class="reader-controls">
-        <button type="button" class="r-btn" id="rThemeLight" onclick="setReaderTheme('light')" title="Tema Claro">☀️</button>
-        <button type="button" class="r-btn" id="rThemeSepia" onclick="setReaderTheme('sepia')" title="Tema Sépia">📜</button>
-        <button type="button" class="r-btn" id="rThemeDark" onclick="setReaderTheme('dark')" title="Tema Noturno">🌙</button>
-        <button type="button" class="r-btn" onclick="adjustReaderScale(-1)" title="Diminuir fonte / zoom">A−</button>
-        <button type="button" class="r-btn" onclick="adjustReaderScale(1)" title="Aumentar fonte / zoom">A+</button>
-        <button type="button" class="r-btn" onclick="addReaderQuickNote()" title="Anotar reflexão ou citação">✍️ Anotar</button>
+        <button type="button" class="r-btn" id="rBtnAa" onclick="toggleReaderSettings()" title="Ajustar fonte, zoom e tema">Aa ⚙️</button>
+        <button type="button" class="r-btn" onclick="addReaderQuickNote()" title="Anotar reflexão ou citação">✍️</button>
       </div>
     </div>
     <div class="reader-prog-bar"><div class="reader-prog-fill" id="readerProgFill"></div></div>
 
-    <div class="reader-stage" id="readerStage">
+    <!-- Floating Reader Settings Popover -->
+    <div class="reader-settings-pop" id="readerSettingsPop">
+      <div class="rsp-row">
+        <span class="rsp-lbl">Tema</span>
+        <div class="rsp-btns">
+          <button type="button" class="rsp-btn" id="rThemeLight" onclick="setReaderTheme('light')">☀️ Claro</button>
+          <button type="button" class="rsp-btn" id="rThemeSepia" onclick="setReaderTheme('sepia')">📜 Sépia</button>
+          <button type="button" class="rsp-btn" id="rThemeDark" onclick="setReaderTheme('dark')">🌙 Noite</button>
+        </div>
+      </div>
+      <div class="rsp-row">
+        <span class="rsp-lbl" id="rspScaleLbl">Tamanho</span>
+        <div class="rsp-btns" style="align-items:center;">
+          <button type="button" class="rsp-btn" onclick="adjustReaderScale(-1)">A−</button>
+          <span id="readerScaleVal" style="font-size:0.86rem; font-weight:800; min-width:44px; text-align:center;">130%</span>
+          <button type="button" class="rsp-btn" onclick="adjustReaderScale(1)">A+</button>
+        </div>
+      </div>
+      <div class="rsp-row" id="rspFlowRow">
+        <span class="rsp-lbl">Modo EPUB</span>
+        <div class="rsp-btns">
+          <button type="button" class="rsp-btn" id="rFlowPag" onclick="setEpubFlow('paginated')">Páginas</button>
+          <button type="button" class="rsp-btn" id="rFlowScr" onclick="setEpubFlow('scrolled-doc')">Rolagem</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reader-stage" id="readerStage" onclick="closeReaderSettings()">
       <div class="reader-loading" id="readerLoading">
         <div style="font-size:1.8rem;">📖</div>
         <div id="readerLoadingText">Abrindo livro...</div>
@@ -2048,14 +2581,14 @@
     </div>
 
     <div class="reader-bottombar">
-      <button type="button" class="r-nav-btn" id="rBtnPrev" onclick="readerPrevPage()">◀ Anterior</button>
+      <button type="button" class="r-nav-btn" id="rBtnPrev" onclick="readerPrevPage()">◀ Ant.</button>
       <div class="reader-page-jump">
         <span>Pág.</span>
         <input type="number" id="readerPageInput" min="1" onchange="readerJumpToPage(this.value)" />
         <span id="readerTotalPagesLbl">/ 0</span>
-        <span id="readerPctLbl" style="color:var(--green); margin-left:4px;">(0%)</span>
+        <span id="readerPctLbl" style="color:var(--green); margin-left:3px;">(0%)</span>
       </div>
-      <button type="button" class="r-nav-btn" id="rBtnNext" onclick="readerNextPage()">Próxima ▶</button>
+      <button type="button" class="r-nav-btn" id="rBtnNext" onclick="readerNextPage()">Próx. ▶</button>
     </div>
   </div>
 
@@ -2095,6 +2628,7 @@
       books: [],            // { id, title, category, totalPages }
       readingLogs: [],      // { id, date, bookId, pages, obs }
       discursivas: [],      // { id, date, tema, banca, tempo, nota, url, obs }
+      courses: [],          // { id, name, platform, category, url, lessons: [{ id, title, date, done, doneDate, matUrl, matLabel, note, inReview }] }
       goals: { weeklyQuestions: 150, weeklyPages: 70 },
       activityDates: {},    // 'YYYY-MM-DD' -> count (for completed reviews history)
       scoringMode: "multi", // 'multi' | 'cebraspe'
@@ -2155,6 +2689,7 @@
       }
       if (!state.readingLogs) state.readingLogs = [];
       if (!state.discursivas) state.discursivas = [];
+      if (!state.courses) state.courses = [];
       if (!state.goals) state.goals = { weeklyQuestions: 150, weeklyPages: 70 };
       if (!state.activityDates) state.activityDates = {};
       if (!state.scoringMode) state.scoringMode = "multi";
@@ -2206,6 +2741,15 @@
         else btnTxt.textContent = "☁️ Nuvem";
       }
       if (mTxt && text) mTxt.textContent = text;
+      const dotTop = document.getElementById("syncDotTop");
+      const txtTop = document.getElementById("syncBtnTextTop");
+      if (dotTop) dotTop.className = "sync-dot " + (mode || "");
+      if (txtTop) {
+        if (mode === "synced") txtTop.textContent = "Sincronizado";
+        else if (mode === "syncing") txtTop.textContent = "Sincronizando...";
+        else if (mode === "error") txtTop.textContent = "Erro Sync";
+        else txtTop.textContent = "Nuvem";
+      }
     }
 
     function saveState(msg, opts) {
@@ -2266,11 +2810,24 @@
 
           if (forceOverwrite || remoteTs > localTs) {
             const localQuoteIdx = state.quoteIdx;
+            const prevBooks = state.books || [];
+            const prevReadLogs = state.readingLogs || [];
             state = { ...state, ...data.state, updatedAt: remoteTs };
+            if (!Array.isArray(state.books) || !state.books.length) {
+              state.books = prevBooks.length
+                ? prevBooks
+                : DEFAULT_20_BOOKS.map(b => ({ ...b, currentPage: 0, maxPageReached: 0, epubCfi: "", fileName: "", fileType: "", driveUrl: "" }));
+            }
+            if (!Array.isArray(state.readingLogs)) state.readingLogs = prevReadLogs;
+            if (!Array.isArray(state.courses)) state.courses = [];
+            if (!Array.isArray(state.discursivas)) state.discursivas = [];
+            if (!state.studyLinks) state.studyLinks = {};
+            if (!state.goals) state.goals = { weeklyQuestions: 150, weeklyPages: 70 };
             if (typeof localQuoteIdx === "number" && localQuoteIdx >= 0) state.quoteIdx = localQuoteIdx;
             if (state.theme === "dark") document.body.classList.add("dark");
             else document.body.classList.remove("dark");
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            await refreshLocalFilesCache();
             updateDashboard();
             switchView(currentView);
             setSyncStatus("synced", `Dados baixados da nuvem às ${nowStr}.`);
@@ -2314,10 +2871,21 @@
     function renderQuote() {
       const idx = ((state.quoteIdx % QUOTES.length) + QUOTES.length) % QUOTES.length;
       const q = QUOTES[idx];
-      document.getElementById("quoteText").textContent = `“${q.text}”`;
-      document.getElementById("quoteAuthor").textContent = `— ${q.author}`;
+      const dateStr = "📅 " + formatDateBR(todayISO());
+      const qt = document.getElementById("quoteText");
+      const qa = document.getElementById("quoteAuthor");
+      const hqt = document.getElementById("homeQuoteText");
+      const hqa = document.getElementById("homeQuoteAuthor");
+      if (qt) qt.textContent = `“${q.text}”`;
+      if (qa) qa.textContent = `— ${q.author}`;
+      if (hqt) hqt.textContent = `“${q.text}”`;
+      if (hqa) hqa.textContent = `— ${q.author}`;
       const btn = document.getElementById("btnNextQuote");
-      if (btn) btn.textContent = "📅 " + formatDateBR(todayISO());
+      if (btn) btn.textContent = dateStr;
+      const hbtn = document.getElementById("homeBtnNextQuote");
+      if (hbtn) hbtn.textContent = dateStr;
+      const tdate = document.getElementById("topbarDate");
+      if (tdate) tdate.textContent = dateStr;
     }
 
     // ==========================================
@@ -2388,6 +2956,34 @@
             }
           });
         }
+      });
+      // Add completed course lessons marked for review
+      (state.courses || []).forEach(c => {
+        (c.lessons || []).forEach(l => {
+          if (l.done && l.inReview !== false) {
+            const revKey = `course_${c.id}_${l.id}`;
+            const doneDate = l.doneDate || l.date || today;
+            if (!state.reviews[revKey]) {
+              state.reviews[revKey] = { cycle: 0, nextDate: addDaysISO(doneDate, 1), lastDate: null, count: 0, feynman: l.note || "" };
+            }
+            entries.push({
+              revKey,
+              isGroup: false,
+              isCourse: true,
+              courseMatUrl: l.matUrl || "",
+              courseMatLabel: l.matLabel || "Material da Aula",
+              code: "🎓",
+              title: l.title,
+              parentLabel: `Curso: ${c.name}${c.platform ? ' (' + c.platform + ')' : ''}`,
+              ref: c.platform || "Curso Online",
+              prio: "G1",
+              prioLabel: "Curso Online",
+              bloco: c.category === "Básica" ? "Básica" : "Específica",
+              completedDate: doneDate,
+              rev: state.reviews[revKey]
+            });
+          }
+        });
       });
       return entries;
     }
@@ -2530,8 +3126,18 @@
       const pBadge = document.getElementById("provasTabBadge");
       if (pBadge) pBadge.textContent = PROVAS.length + state.discursivas.length;
 
+      const sbRev = document.getElementById("sbRevBadge");
+      if (sbRev) { sbRev.textContent = rev.dueAll; sbRev.classList.toggle("urgent", rev.dueAll > 0); }
+      const mbDot = document.getElementById("mbRevDot");
+      if (mbDot) mbDot.classList.toggle("show", rev.dueAll > 0);
+      const sbCur = document.getElementById("sbCursosBadge");
+      if (sbCur) sbCur.textContent = (state.courses || []).length;
+      const sbPr = document.getElementById("sbProvasBadge");
+      if (sbPr) sbPr.textContent = PROVAS.length + state.discursivas.length;
+
       renderRadarFoco();
       renderConstancyModule();
+      renderHomeCoursesPreview();
     }
 
     // ==========================================
@@ -2576,10 +3182,14 @@
 
       const urgF = document.getElementById("revFilterUrg").value;
       const blkF = document.getElementById("revFilterBloco").value;
+      const srcEl = document.getElementById("revFilterSource");
+      const srcF = srcEl ? srcEl.value : "all";
       const today = todayISO();
       const container = document.getElementById("revListContainer");
 
       const activeEntries = getActiveReviewEntries().filter(e => {
+        if (srcF === "edital" && e.isCourse) return false;
+        if (srcF === "curso" && !e.isCourse) return false;
         if (blkF !== "all" && e.bloco !== blkF) return false;
         const nd = e.rev.nextDate;
         if (urgF === "due" && nd > today) return false;
@@ -3288,9 +3898,31 @@
       else renderChecklist();
     }
 
+    function openMoreSheet() { document.getElementById("moreSheetModal").classList.add("open"); }
+    function closeMoreSheet() { document.getElementById("moreSheetModal").classList.remove("open"); }
+    function openSettingsModal() { document.getElementById("settingsModal").classList.add("open"); }
+    function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
+
     function switchView(view) {
       currentView = view;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      document.querySelectorAll(".tab-btn, .sb-item[data-view], .mb-btn[data-view]").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      const titles = {
+        inicio: "🏠 Início • Painel de Química",
+        conteudos: "📚 Conteúdos do Edital",
+        cursos: "🎓 Cursos Online",
+        revisao: "🔁 Revisão Espaçada",
+        questoes: "📊 Questões e Estatísticas",
+        provas: "📝 Provas & Discursivas",
+        leitura: "📖 Leitura Diária",
+        bibliografia: "🗂️ Biblioteca e Materiais"
+      };
+      const tb = document.getElementById("topbarTitle");
+      if (tb) tb.textContent = titles[view] || "Diário de Preparação";
+
+      document.getElementById("viewInicio").style.display = view === "inicio" ? "block" : "none";
+      document.getElementById("viewCursos").style.display = view === "cursos" ? "block" : "none";
       document.getElementById("viewChecklist").style.display = (view === "conteudos" || view === "provas") ? "block" : "none";
       document.getElementById("viewQuestoes").style.display = view === "questoes" ? "block" : "none";
       document.getElementById("viewLeitura").style.display = view === "leitura" ? "block" : "none";
@@ -3308,10 +3940,14 @@
       }
 
       if (view === "questoes") renderQuestionsModule();
-      else if (view === "leitura") renderLeitura();
+      else if (view === "cursos") renderCursos();
+      else if (view === "leitura") { renderLeitura(); refreshLocalFilesCache().then(() => { if (currentView === "leitura") renderLeitura(); }); }
       else if (view === "bibliografia") renderBibliografia();
       else if (view === "revisao") renderRevisao();
       else if (view === "conteudos") renderChecklist();
+      else if (view === "inicio") updateDashboard();
+
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
 
@@ -3391,6 +4027,10 @@
         }
       };
 
+      if (entry.isCourse && entry.courseMatUrl) {
+        seen.add(entry.courseMatUrl);
+        links.push({ url: entry.courseMatUrl, text: entry.courseMatLabel || "Material da Aula" });
+      }
       if (entry.isGroup) {
         pushLink(entry.revKey, entry.code);
         const subObj = SUBTOPICOS.find(s => s.id === entry.revKey);
@@ -3484,6 +4124,7 @@
       (state.logs || []).forEach(l => add(l.date, Math.max(1, Math.round((l.correct + l.wrong) / 10))));
       (state.readingLogs || []).forEach(r => add(r.date, 1));
       (state.discursivas || []).forEach(d => add(d.date, 3));
+      (state.courses || []).forEach(c => (c.lessons || []).forEach(l => { if (l.done && (l.doneDate || l.date)) add(l.doneDate || l.date, 2); }));
       Object.entries(state.activityDates || {}).forEach(([dt, cnt]) => add(dt, cnt));
       Object.values(state.reviews || {}).forEach(r => { if (r.lastDate && !(state.activityDates && state.activityDates[r.lastDate])) add(r.lastDate, 1); });
       return map;
@@ -3781,6 +4422,16 @@
       renderLeitura();
     }
 
+    function getLocalFileMeta(book) {
+      if (!book) return null;
+      if (localBookFilesMeta[book.id]) return localBookFilesMeta[book.id];
+      if (book.fileName) {
+        const found = Object.values(localBookFilesMeta).find(m => m.fileName === book.fileName);
+        if (found) return found;
+      }
+      return null;
+    }
+
     function getBookPagesRead(book, pagesByBook) {
       const fromLogs = pagesByBook[book.id] || 0;
       return Math.max(fromLogs, book.currentPage || 0, book.maxPageReached || 0);
@@ -3827,7 +4478,7 @@
       if (activeBook) {
         const readP = getBookPagesRead(activeBook, pagesByBook);
         const pct = activeBook.totalPages > 0 ? Math.min(100, (readP / activeBook.totalPages) * 100) : 0;
-        const meta = localBookFilesMeta[activeBook.id];
+        const meta = getLocalFileMeta(activeBook);
         const coverInner = (meta && meta.coverDataUrl)
           ? `<img src="${meta.coverDataUrl}" alt="Capa" />`
           : `<span class="cover-num">#${String(activeBook.order || 1).padStart(2,'0')}</span><span class="cover-mini-title">${escapeHtml(activeBook.title)}</span>`;
@@ -3881,7 +4532,7 @@
             const readP = getBookPagesRead(b, pagesByBook);
             const pct = b.totalPages > 0 ? Math.min(100, (readP / b.totalPages) * 100) : 0;
             const isDone = b.totalPages > 0 && readP >= b.totalPages;
-            const meta = localBookFilesMeta[b.id];
+            const meta = getLocalFileMeta(b);
             const catBadge = b.category === "Área" ? `<span class="badge badge-esp">🔬 Da Área</span>` : `<span class="badge badge-bas">📘 Geral</span>`;
             const fmtBadge = meta
               ? `<span class="fmt-badge">${meta.fileType.toUpperCase()} ✓</span>`
@@ -3990,11 +4641,45 @@
       rendition: null,
       currentPage: 1,
       totalPages: 1,
-      pdfScale: 1.25,
-      epubFontSize: 105,
+      pdfScale: Number(localStorage.getItem("reader_pdf_scale_v1")) || 1.0,
+      epubFontSize: Number(localStorage.getItem("reader_epub_font_v1")) || (window.innerWidth <= 720 ? 135 : 112),
+      epubFlow: localStorage.getItem("reader_epub_flow_v1") || "paginated",
       theme: localStorage.getItem("reader_theme_v1") || "sepia",
       rendering: false
     };
+
+    function toggleReaderSettings() {
+      document.getElementById("readerSettingsPop").classList.toggle("open");
+      updateReaderScaleUI();
+    }
+    function closeReaderSettings() {
+      const p = document.getElementById("readerSettingsPop");
+      if (p) p.classList.remove("open");
+    }
+    function updateReaderScaleUI() {
+      const lbl = document.getElementById("readerScaleVal");
+      const flowRow = document.getElementById("rspFlowRow");
+      if (flowRow) flowRow.style.display = readerCtx.type === "epub" ? "flex" : "none";
+      if (lbl) {
+        lbl.textContent = readerCtx.type === "pdf"
+          ? Math.round(readerCtx.pdfScale * 100) + "%"
+          : readerCtx.epubFontSize + "%";
+      }
+      const bPag = document.getElementById("rFlowPag");
+      const bScr = document.getElementById("rFlowScr");
+      if (bPag) bPag.classList.toggle("active", readerCtx.epubFlow === "paginated");
+      if (bScr) bScr.classList.toggle("active", readerCtx.epubFlow !== "paginated");
+    }
+    function setEpubFlow(flowMode) {
+      readerCtx.epubFlow = flowMode;
+      try { localStorage.setItem("reader_epub_flow_v1", flowMode); } catch (e) {}
+      updateReaderScaleUI();
+      if (readerCtx.bookId && readerCtx.type === "epub") {
+        const bid = readerCtx.bookId;
+        closeReaderSettings();
+        openBookReader(bid);
+      }
+    }
 
     function updateReaderTodayBadge() {
       const today = todayISO();
@@ -4065,10 +4750,17 @@
       document.getElementById("rThemeDark").classList.toggle("active", theme === "dark");
 
       if (readerCtx.rendition) {
+        const isMob = window.innerWidth <= 720;
+        const baseBody = {
+          "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Georgia, serif !important",
+          "line-height": "1.68 !important",
+          "padding": isMob ? "10px 14px !important" : "16px 28px !important",
+          "text-align": "left !important"
+        };
         const styles = {
-          light: { body: { background: "#f8fafc", color: "#0f172a" } },
-          sepia: { body: { background: "#f4ecd8", color: "#433422" } },
-          dark:  { body: { background: "#111827", color: "#e5e7eb" } }
+          light: { body: { ...baseBody, background: "#f8fafc !important", color: "#0f172a !important" } },
+          sepia: { body: { ...baseBody, background: "#f4ecd8 !important", color: "#433422 !important" } },
+          dark:  { body: { ...baseBody, background: "#111827 !important", color: "#e5e7eb !important" } }
         };
         readerCtx.rendition.themes.register(theme, styles[theme]);
         readerCtx.rendition.themes.select(theme);
@@ -4077,18 +4769,26 @@
 
     function adjustReaderScale(dir) {
       if (readerCtx.type === "pdf") {
-        readerCtx.pdfScale = Math.max(0.7, Math.min(2.6, readerCtx.pdfScale + dir * 0.2));
+        readerCtx.pdfScale = Math.max(0.8, Math.min(2.6, Number((readerCtx.pdfScale + dir * 0.2).toFixed(2))));
+        try { localStorage.setItem("reader_pdf_scale_v1", readerCtx.pdfScale); } catch (e) {}
+        updateReaderScaleUI();
         renderPdfPage(readerCtx.currentPage);
       } else if (readerCtx.type === "epub" && readerCtx.rendition) {
-        readerCtx.epubFontSize = Math.max(80, Math.min(180, readerCtx.epubFontSize + dir * 12));
+        readerCtx.epubFontSize = Math.max(95, Math.min(220, readerCtx.epubFontSize + dir * 15));
+        try { localStorage.setItem("reader_epub_font_v1", readerCtx.epubFontSize); } catch (e) {}
         readerCtx.rendition.themes.fontSize(readerCtx.epubFontSize + "%");
+        updateReaderScaleUI();
       }
     }
 
     async function openBookReader(bookId) {
       const book = state.books.find(b => b.id === Number(bookId));
       if (!book) return;
-      const rec = await getBookFileIDB(book.id);
+      let rec = await getBookFileIDB(book.id);
+      if ((!rec || !rec.blob) && book.fileName) {
+        const metaMatch = Object.entries(localBookFilesMeta).find(([, m]) => m.fileName === book.fileName);
+        if (metaMatch) rec = await getBookFileIDB(Number(metaMatch[0]));
+      }
       if (!rec || !rec.blob) {
         showToast("Anexe o arquivo EPUB ou PDF deste livro neste aparelho primeiro.");
         triggerAttachBookFile(book.id);
@@ -4106,9 +4806,10 @@
       loadTxt.textContent = `Carregando ${rec.fileType.toUpperCase()}...`;
       ov.classList.add("open");
       document.body.style.overflow = "hidden";
-      setReaderTheme(readerCtx.theme);
-
       readerCtx.bookId = book.id;
+      readerCtx.type = rec.fileType;
+      setReaderTheme(readerCtx.theme);
+      updateReaderScaleUI();
       readerCtx.type = rec.fileType;
 
       try {
@@ -4136,7 +4837,7 @@
             width: "100%",
             height: "100%",
             spread: "none",
-            flow: "paginated"
+            flow: readerCtx.epubFlow || "paginated"
           });
           readerCtx.rendition = rendition;
           setReaderTheme(readerCtx.theme);
@@ -4195,7 +4896,8 @@
         const page = await readerCtx.pdfDoc.getPage(p);
         const stage = document.getElementById("readerStage");
         const baseVp = page.getViewport({ scale: 1 });
-        const fitScale = Math.min(2.2, (Math.max(300, stage.clientWidth - 28) / baseVp.width)) * (readerCtx.pdfScale / 1.25);
+        const pad = window.innerWidth <= 720 ? 8 : 28;
+        const fitScale = (Math.max(280, stage.clientWidth - pad) / baseVp.width) * readerCtx.pdfScale;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const vp = page.getViewport({ scale: fitScale * dpr });
         const canvas = document.getElementById("pdfCanvas");
@@ -4267,6 +4969,7 @@
     }
 
     function closeBookReader() {
+      closeReaderSettings();
       document.getElementById("readerOverlay").classList.remove("open");
       document.body.style.overflow = "";
       if (readerCtx.epubBook) {
@@ -4360,6 +5063,17 @@
           entries.push({ title: `Prova: ${pr.title} (${pr.banca})`, cat: "Provas", tag: "Anotação de Prova", text: txt.trim() });
         }
       });
+      // 3. Course lesson notes & Feynman
+      (state.courses || []).forEach(c => {
+        (c.lessons || []).forEach(l => {
+          const rKey = `course_${c.id}_${l.id}`;
+          const fey = state.reviews[rKey] && state.reviews[rKey].feynman ? state.reviews[rKey].feynman.trim() : "";
+          const txt = [l.note && l.note.trim(), fey && fey !== (l.note || "").trim() ? fey : ""].filter(Boolean).join("\n");
+          if (txt) {
+            entries.push({ title: `${c.name} › ${l.title}`, cat: "Cursos", tag: "Aula de Curso", text: txt });
+          }
+        });
+      });
       return entries;
     }
 
@@ -4397,6 +5111,219 @@
       win.document.write(`<html><head><title>Caderno de Erros – Revisão de Véspera</title><style>body{font-family:Segoe UI,Arial,sans-serif;padding:28px;color:#0f172a;}h1{font-size:20px;margin-bottom:18px;border-bottom:2px solid #0f294d;padding-bottom:8px;}.item{margin-bottom:14px;padding:12px;border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:8px;page-break-inside:avoid;}.t{font-weight:700;font-size:14px;margin-bottom:4px;}.m{font-size:11px;color:#64748b;margin-bottom:6px;}.b{font-size:13px;white-space:pre-wrap;line-height:1.45;}</style></head><body><h1>🧠 Caderno de Erros & Sínteses – Revisão de Véspera (${formatDateBR(todayISO())})</h1>${items.map(e=>`<div class="item"><div class="t">${escapeHtml(e.title)}</div><div class="m">${escapeHtml(e.cat)} • ${escapeHtml(e.tag)}</div><div class="b">${escapeHtml(e.text)}</div></div>`).join("")}</body></html>`);
       win.document.close();
       win.print();
+    }
+
+
+    // ==========================================
+    // CURSOS ONLINE MODULE (INTEGRADO COM REVISÃO)
+    // ==========================================
+    let currentCourseFilter = "all";
+
+    function setCourseFilter(val) {
+      currentCourseFilter = val;
+      document.querySelectorAll("#courseFilterPills .phase-pill").forEach(btn => {
+        const oc = btn.getAttribute("onclick") || "";
+        btn.classList.toggle("active", oc.includes(`'${val}'`));
+      });
+      renderCursos();
+    }
+
+    function renderHomeCoursesPreview() {
+      const wrap = document.getElementById("homeCoursesPreview");
+      if (!wrap) return;
+      const list = state.courses || [];
+      if (!list.length) {
+        wrap.innerHTML = `<div style="font-size:0.86rem; color:var(--text-soft); padding:6px 0;">Nenhum curso cadastrado ainda. <button class="goal-edit-btn" onclick="switchView('cursos')">+ Cadastrar primeiro curso</button></div>`;
+        return;
+      }
+      wrap.innerHTML = list.slice(0, 3).map(c => {
+        const tot = (c.lessons || []).length;
+        const done = (c.lessons || []).filter(l => l.done).length;
+        const pct = tot ? Math.round((done / tot) * 100) : 0;
+        const lastMat = [...(c.lessons || [])].reverse().find(l => l.matUrl);
+        return `
+          <div class="hc-row">
+            <div>
+              <div style="font-size:0.92rem; font-weight:800; color:var(--text);">${escapeHtml(c.name)}</div>
+              <div style="font-size:0.78rem; color:var(--text-soft);">${escapeHtml(c.platform || c.category)} • ${done}/${tot} aulas (${pct}%)</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${lastMat ? `<a class="attach-pill" href="${escapeHtml(lastMat.matUrl)}" target="_blank" rel="noopener">📎 ${escapeHtml(lastMat.matLabel || 'Último material')} ↗</a>` : ''}
+              <button class="btn-sm" onclick="switchView('cursos')">Abrir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCursos() {
+      const all = state.courses || [];
+      const totalLessons = all.reduce((a, c) => a + (c.lessons || []).length, 0);
+      const doneLessons = all.reduce((a, c) => a + (c.lessons || []).filter(l => l.done).length, 0);
+      const totalMats = all.reduce((a, c) => a + (c.lessons || []).filter(l => l.matUrl).length, 0);
+
+      document.getElementById("curKpiTotal").textContent = all.length;
+      document.getElementById("curKpiLessons").textContent = doneLessons;
+      document.getElementById("curKpiLessonsSub").textContent = `de ${totalLessons} registradas`;
+      document.getElementById("curKpiMats").textContent = totalMats;
+
+      const filtered = all.filter(c => currentCourseFilter === "all" || c.category === currentCourseFilter);
+      const container = document.getElementById("coursesListContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-state">Nenhum curso cadastrado neste filtro. Use o formulário acima para registrar seus cursos online!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const lessons = c.lessons || [];
+        const doneCnt = lessons.filter(l => l.done).length;
+        const pct = lessons.length ? Math.round((doneCnt / lessons.length) * 100) : 0;
+        const catCls = c.category === "Específica" ? "badge-esp" : (c.category === "Básica" ? "badge-bas" : "badge-curso");
+
+        const lessonsHtml = lessons.length ? lessons.map(l => {
+          const revKey = `course_${c.id}_${l.id}`;
+          const revObj = state.reviews[revKey];
+          const revBadge = (l.done && l.inReview !== false && revObj)
+            ? `<span class="badge badge-rev" onclick="switchView('revisao')" title="Abrir na aba Revisão">🔁 ${formatCycleLabel(revObj.cycle)} (${formatDateBR(revObj.nextDate)})</span>`
+            : "";
+          const matHtml = l.matUrl
+            ? `<a class="attach-pill" href="${escapeHtml(l.matUrl)}" target="_blank" rel="noopener">📎 ${escapeHtml(l.matLabel || 'Material da Aula')} ↗</a>`
+            : `<button class="btn-sm" onclick="attachCourseLessonMat(${c.id}, ${l.id})">+ 📎 Anexar Material</button>`;
+
+          return `
+            <div class="lesson-row ${l.done ? 'done' : ''}">
+              <button class="check-btn ${l.done ? 'done' : ''}" onclick="toggleCourseLesson(${c.id}, ${l.id})" title="Marcar aula como assistida (entra na Revisão)">${l.done ? '✓' : ''}</button>
+              <div class="lesson-main">
+                <div class="lesson-title" onclick="toggleCourseLesson(${c.id}, ${l.id})">${escapeHtml(l.title)}</div>
+                <div class="lesson-meta">
+                  <span>📅 ${formatDateBR(l.doneDate || l.date)}</span>
+                  ${l.note ? `<span>• ✍️ ${escapeHtml(l.note)}</span>` : ''}
+                </div>
+              </div>
+              <div class="lesson-right">
+                ${matHtml}
+                ${revBadge}
+                <button class="btn-del" onclick="deleteCourseLesson(${c.id}, ${l.id})" title="Remover aula">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div style="font-size:0.86rem; color:var(--text-soft); padding:6px 2px;">Nenhuma aula registrada ainda. Adicione a primeira aula acima!</div>`;
+
+        return `
+          <section class="course-card">
+            <div class="course-card-head">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-size:1.06rem; font-weight:800; color:var(--text);">🎓 ${escapeHtml(c.name)}</span>
+                  <span class="badge ${catCls}">${escapeHtml(c.category)}</span>
+                  ${c.url ? `<a class="attach-pill" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">Acessar Curso ↗</a>` : ''}
+                </div>
+                <div style="font-size:0.82rem; color:var(--text-soft); margin-top:3px;">${escapeHtml(c.platform || 'Plataforma Online')} • ${doneCnt}/${lessons.length} aulas concluídas (${pct}%)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="sec-bar"><div class="sec-bar-fill" style="width:${pct}%"></div></div>
+                <button class="btn-del" onclick="deleteCourse(${c.id})">Excluir Curso</button>
+              </div>
+            </div>
+            <div class="course-card-body">
+              <div class="lesson-add-bar">
+                <div class="field-group">
+                  <label>Nova Aula / Tema</label>
+                  <input type="text" id="lTitle_${c.id}" class="form-input" placeholder="Ex.: Aula 04 – Detectores de CG" />
+                </div>
+                <div class="field-group">
+                  <label>Data</label>
+                  <input type="date" id="lDate_${c.id}" class="form-input" value="${todayISO()}" />
+                </div>
+                <div class="field-group">
+                  <label>Link do Material Produzido (Drive/Notion – opcional)</label>
+                  <input type="url" id="lMat_${c.id}" class="form-input" placeholder="https://drive.google.com/..." />
+                </div>
+                <button type="button" class="btn-primary" style="height:40px;" onclick="addCourseLesson(${c.id})">+ Aula</button>
+              </div>
+              ${lessonsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function addCourseLesson(courseId) {
+      const c = (state.courses || []).find(x => x.id === courseId);
+      if (!c) return;
+      const titleEl = document.getElementById("lTitle_" + courseId);
+      const dateEl = document.getElementById("lDate_" + courseId);
+      const matEl = document.getElementById("lMat_" + courseId);
+      const title = (titleEl.value || "").trim();
+      if (!title) { alert("Informe o nome ou número da aula."); return; }
+      const dt = dateEl.value || todayISO();
+      const matUrl = (matEl.value || "").trim();
+      const lessonId = Date.now();
+      if (!c.lessons) c.lessons = [];
+      c.lessons.push({
+        id: lessonId, title, date: dt, done: true, doneDate: dt,
+        matUrl, matLabel: matUrl ? "Material da Aula" : "", note: "", inReview: true
+      });
+      const revKey = `course_${c.id}_${lessonId}`;
+      state.reviews[revKey] = { cycle: 0, nextDate: addDaysISO(dt, 1), lastDate: null, count: 0, feynman: "" };
+      saveState("🎓 Aula registrada e enviada para a Revisão (24h)!");
+      updateDashboard();
+      renderCursos();
+    }
+
+    function toggleCourseLesson(courseId, lessonId) {
+      const c = (state.courses || []).find(x => x.id === courseId);
+      if (!c) return;
+      const l = (c.lessons || []).find(x => x.id === lessonId);
+      if (!l) return;
+      l.done = !l.done;
+      const today = todayISO();
+      if (l.done) {
+        l.doneDate = today;
+        const revKey = `course_${c.id}_${l.id}`;
+        if (!state.reviews[revKey]) {
+          state.reviews[revKey] = { cycle: 0, nextDate: addDaysISO(today, 1), lastDate: null, count: 0, feynman: l.note || "" };
+        }
+        saveState("Aula concluída! Integrada à fila de Revisão.");
+      } else {
+        saveState("Aula marcada como pendente.");
+      }
+      updateDashboard();
+      renderCursos();
+    }
+
+    function attachCourseLessonMat(courseId, lessonId) {
+      const c = (state.courses || []).find(x => x.id === courseId);
+      if (!c) return;
+      const l = (c.lessons || []).find(x => x.id === lessonId);
+      if (!l) return;
+      const url = prompt("Cole o link do material que você produziu nesta aula (Drive, Docs, Notion, PDF):", l.matUrl || "");
+      if (url === null) return;
+      l.matUrl = url.trim();
+      if (l.matUrl) {
+        const lbl = prompt("Nome curto do material (opcional):", l.matLabel || "Resumo da Aula");
+        if (lbl !== null && lbl.trim()) l.matLabel = lbl.trim();
+      }
+      saveState("📎 Material da aula atualizado (já visível na Revisão)!");
+      renderCursos();
+    }
+
+    function deleteCourseLesson(courseId, lessonId) {
+      const c = (state.courses || []).find(x => x.id === courseId);
+      if (!c) return;
+      c.lessons = (c.lessons || []).filter(x => x.id !== lessonId);
+      delete state.reviews[`course_${courseId}_${lessonId}`];
+      saveState("Aula removida.");
+      updateDashboard();
+      renderCursos();
+    }
+
+    function deleteCourse(courseId) {
+      if (!confirm("Excluir este curso e todas as suas aulas?")) return;
+      state.courses = (state.courses || []).filter(x => x.id !== courseId);
+      saveState("Curso removido.");
+      updateDashboard();
+      renderCursos();
     }
 
     // Listeners
@@ -4545,6 +5472,25 @@
     document.getElementById("linkModal").addEventListener("click", (e) => { if (e.target.id === "linkModal") closeLinkModal(); });
     document.getElementById("notebookModal").addEventListener("click", (e) => { if (e.target.id === "notebookModal") closeErrorNotebook(); });
 
+
+    document.getElementById("courseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("courseName").value.trim();
+      const platform = document.getElementById("coursePlatform").value.trim();
+      const category = document.getElementById("courseCat").value;
+      const url = document.getElementById("courseUrl").value.trim();
+      if (!name) return;
+      state.courses.unshift({ id: Date.now(), name, platform, category, url, lessons: [] });
+      document.getElementById("courseName").value = "";
+      document.getElementById("coursePlatform").value = "";
+      document.getElementById("courseUrl").value = "";
+      saveState("🎓 Curso adicionado!");
+      updateDashboard();
+      renderCursos();
+    });
+    document.getElementById("moreSheetModal").addEventListener("click", (e) => { if (e.target.id === "moreSheetModal") closeMoreSheet(); });
+    document.getElementById("settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettingsModal(); });
+
     document.getElementById("btnTheme").addEventListener("click", () => {
       document.body.classList.toggle("dark");
       state.theme = document.body.classList.contains("dark") ? "dark" : "light";
@@ -4555,7 +5501,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "backup_central_estudos_v14.json"; a.click();
+      a.href = url; a.download = "backup_central_estudos_v16.json"; a.click();
       URL.revokeObjectURL(url);
       showToast("Backup exportado!");
     });
@@ -4639,7 +5585,7 @@
     updateFormPreview();
     refreshLocalFilesCache().then(() => { if (currentView === "leitura") renderLeitura(); });
     updateDashboard();
-    switchView("conteudos");
+    switchView("inicio");
     if (cloudCfg.url) {
       pullFromCloud(false);
     } else {
